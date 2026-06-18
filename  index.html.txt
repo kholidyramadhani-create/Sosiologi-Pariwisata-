@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latihan Soal Sosiologi Pariwisata</title>
+    <style>
+        /* ===== RESET & VARIABEL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f7fc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #dbeafe;
+            --success: #16a34a;
+            --success-light: #dcfce7;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --gray: #94a3b8;
+            --gray-light: #f1f5f9;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.25s ease;
+        }
+
+        .dark {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --primary-light: #1e293b;
+            --success: #22c55e;
+            --success-light: #14532d;
+            --danger: #ef4444;
+            --danger-light: #7f1d1d;
+            --warning: #f59e0b;
+            --warning-light: #713f12;
+            --gray: #64748b;
+            --gray-light: #1e293b;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background var(--transition), color var(--transition);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #app {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* ===== KARTU ===== */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            transition: background var(--transition), box-shadow var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        /* ===== TOMBOL ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+            background: var(--gray-light);
+            color: var(--text);
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            background: var(--gray-light);
+        }
+
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* ===== HEADER ===== */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .header-top h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .header-top h1 small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-left: 8px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .header-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .header-stats .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+        .badge-success {
+            background: var(--success-light);
+            color: var(--success);
+        }
+        .badge-danger {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+        .badge-warning {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+        .badge-gray {
+            background: var(--gray-light);
+            color: var(--text-secondary);
+        }
+
+        /* ===== PROGRESS ===== */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--gray-light);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 12px 0 4px;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 99px;
+            transition: width 0.4s ease;
+        }
+
+        /* ===== SOAL ===== */
+        .question-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 2px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--gray-light);
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background var(--transition), border-color var(--transition), transform 0.15s;
+            font-size: 0.95rem;
+        }
+        .option:hover:not(.disabled) {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+        .option .letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            transition: background var(--transition), border-color var(--transition);
+        }
+        .option .text {
+            flex: 1;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: var(--success-light);
+        }
+        .option.correct .letter {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        .option.wrong {
+            border-color: var(--danger);
+            background: var(--danger-light);
+        }
+        .option.wrong .letter {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .option.disabled {
+            cursor: default;
+        }
+        .option.disabled:hover {
+            border-color: transparent;
+            transform: none;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+        }
+
+        /* ===== FEEDBACK ===== */
+        .feedback {
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            margin: 12px 0 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .feedback.correct {
+            background: var(--success-light);
+            border-left: 4px solid var(--success);
+            color: var(--success);
+        }
+        .feedback.wrong {
+            background: var(--danger-light);
+            border-left: 4px solid var(--danger);
+            color: var(--danger);
+        }
+        .feedback .answer-reveal {
+            font-weight: 600;
+        }
+        .feedback .explanation {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: var(--text-secondary);
+        }
+
+        /* ===== NAV SOAL ===== */
+        .question-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 8px;
+        }
+        .question-nav .qn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--gray-light);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background var(--transition), transform 0.15s;
+            border: 1.5px solid transparent;
+        }
+        .question-nav .qn:hover {
+            transform: scale(1.05);
+        }
+        .question-nav .qn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .question-nav .qn.answered-correct {
+            background: var(--success);
+            color: #fff;
+        }
+        .question-nav .qn.answered-wrong {
+            background: var(--danger);
+            color: #fff;
+        }
+        .question-nav .qn.current {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== SETUP ===== */
+        .setup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+        }
+        .setup-grid label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .setup-grid select,
+        .setup-grid input {
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: border var(--transition);
+        }
+        .setup-grid select:focus,
+        .setup-grid input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .setup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 12px 0 16px;
+        }
+        .mode-tabs .btn {
+            flex: 1;
+            min-width: 100px;
+            justify-content: center;
+        }
+        .mode-tabs .btn.active-mode {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== REVIEW ===== */
+        .review-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .review-item:last-child {
+            border-bottom: none;
+        }
+        .review-item .r-num {
+            font-weight: 700;
+            min-width: 40px;
+            font-size: 0.9rem;
+        }
+        .review-item .r-q {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+        .review-item .r-answer {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .review-item .r-answer.correct {
+            color: var(--success);
+        }
+        .review-item .r-answer.wrong {
+            color: var(--danger);
+        }
+
+        .review-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        /* ===== RESPONSIF ===== */
+        @media (max-width: 640px) {
+            body {
+                padding: 12px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .header-top h1 {
+                font-size: 1.2rem;
+            }
+            .header-stats {
+                font-size: 0.8rem;
+                gap: 10px;
+            }
+            .question-text {
+                font-size: 0.95rem;
+            }
+            .option {
+                font-size: 0.9rem;
+                padding: 10px 14px;
+            }
+            .setup-grid {
+                grid-template-columns: 1fr;
+            }
+            .mode-tabs .btn {
+                min-width: 60px;
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            .question-nav .qn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .result-detail {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .scroll-x {
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .theme-toggle:hover {
+            background: var(--gray-light);
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+
+        <!-- ===== HEADER ===== -->
+        <div class="card">
+            <div class="header-top">
+                <h1>📘 Sosiologi Pariwisata <small>135 Soal</small></h1>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span class="header-stats">
+                        <span id="progressText">0/0</span>
+                        <span>|</span>
+                        <span>✅ <span id="correctCount">0</span></span>
+                        <span>❌ <span id="wrongCount">0</span></span>
+                        <span>🎯 <span id="scorePercent">0%</span></span>
+                    </span>
+                    <button class="theme-toggle" id="themeToggle" title="Mode Gelap">🌙</button>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="fill" id="progressFill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- ===== SETUP / MODE ===== -->
+        <div class="card" id="setupPanel">
+            <div class="card-header">
+                <span class="card-title">⚙️ Pengaturan Latihan</span>
+                <span style="font-size:0.85rem;color:var(--text-secondary);">Total soal: <strong id="totalSoalDisplay">135</strong></span>
+            </div>
+
+            <div class="mode-tabs" id="modeTabs">
+                <button class="btn active-mode" data-mode="all">📚 Semua Soal</button>
+                <button class="btn" data-mode="count">🔢 Pilih Jumlah</button>
+                <button class="btn" data-mode="range">📏 Rentang</button>
+                <button class="btn" data-mode="pick">☑️ Pilih Tertentu</button>
+                <button class="btn" data-mode="random">🎲 Acak</button>
+            </div>
+
+            <div id="modeOptions">
+                <!-- Dinamis via JS -->
+            </div>
+
+            <div class="setup-actions">
+                <button class="btn btn-primary" id="startBtn">🚀 Mulai Latihan</button>
+                <button class="btn btn-outline" id="resetBtn">🔄 Mulai Ulang</button>
+            </div>
+
+            <div style="margin-top:12px;font-size:0.85rem;color:var(--text-secondary);">
+                💡 Pilih mode lalu klik "Mulai Latihan"
+            </div>
+        </div>
+
+        <!-- ===== PANEL SOAL ===== -->
+        <div class="card hidden" id="questionPanel">
+            <div class="flex-between mb-8">
+                <div>
+                    <span class="question-number" id="qNumDisplay">Soal 1</span>
+                    <span style="margin-left:8px;font-size:0.85rem;color:var(--text-secondary);" id="qIndexDisplay">1 / 135</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-outline" id="prevBtn">◀ Sebelum</button>
+                    <button class="btn btn-sm btn-outline" id="nextBtn">Berikut ▶</button>
+                </div>
+            </div>
+
+            <div class="question-text" id="questionText">Loading...</div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="feedback" id="feedback">
+                <div class="answer-reveal" id="feedbackAnswer"></div>
+                <div class="explanation" id="feedbackExplanation"></div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+                <button class="btn btn-success" id="nextQuestionBtn" disabled>➡️ Soal Berikutnya</button>
+                <button class="btn btn-outline" id="reviewToggleBtn">📋 Review</button>
+            </div>
+
+            <!-- Navigasi soal -->
+            <div class="scroll-x mt-12">
+                <div class="question-nav" id="questionNav"></div>
+            </div>
+        </div>
+
+        <!-- ===== PANEL REVIEW ===== -->
+        <div class="card hidden" id="reviewPanel">
+            <div class="card-header">
+                <span class="card-title">📋 Review Jawaban</span>
+                <button class="btn btn-sm btn-outline" id="closeReviewBtn">✕ Tutup</button>
+            </div>
+            <div class="review-filter">
+                <button class="btn btn-sm btn-outline active-review-filter" data-filter="all">Semua</button>
+                <button class="btn btn-sm btn-outline" data-filter="correct">✅ Benar</button>
+                <button class="btn btn-sm btn-outline" data-filter="wrong">❌ Salah</button>
+                <button class="btn btn-sm btn-outline" data-filter="unanswered">⬜ Belum</button>
+            </div>
+            <div id="reviewList"></div>
+        </div>
+
+        <!-- ===== PANEL HASIL ===== -->
+        <div class="card hidden" id="resultPanel">
+            <div class="text-center">
+                <div style="font-size:3rem;margin-bottom:8px;">🏆</div>
+                <div class="result-score" id="finalScore">0%</div>
+                <div class="result-detail">
+                    ✅ Benar: <span id="finalCorrect">0</span> &nbsp;|&nbsp; ❌ Salah: <span id="finalWrong">0</span>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="retryWrongBtn">🔁 Kerjakan Ulang Soal Salah</button>
+                    <button class="btn btn-outline" id="resultResetBtn">🔄 Mulai Ulang</button>
+                </div>
+                <div style="margin-top:20px;">
+                    <button class="btn btn-outline" id="resultReviewBtn">📋 Lihat Review</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  1.  DATA SOAL (135 SOAL) — Sosiologi Pariwisata
+        // ============================================================
+        const MASTER_QUESTIONS = [{
+            id: 1,
+            question: "Subkelas motif wisata dan tipe wisatawan berupa kegiatan yang menyenangkan untuk memulihkan kesegaran jasmani dan rohani manusia termasuk pada motif ....",
+            options: ["A. bersenang-senang atau tamasya", "B. rekreasi", "C. kebudayaan", "D. olahraga"],
+            correct: 1,
+            explanation: "Motif rekreasi berfokus pada pemulihan kesegaran jasmani dan rohani."
+        }, {
+            id: 2,
+            question: "Wisatawan yang bepergian ke daerah tujuan wisata secara bersama-sama atau berkelompok termasuk jenis wisatawan ....",
+            options: ["A. local tourist", "B. international tourist", "C. group tourist", "D. individual tourist"],
+            correct: 2,
+            explanation: "Group tourist adalah wisatawan yang bepergian secara berkelompok."
+        }, {
+            id: 3,
+            question: "Struktur masyarakat Indonesia secara vertikal dapat dilihat berdasarkan perbedaan ....",
+            options: ["A. agama", "B. kelas sosial", "C. suku bangsa", "D. adat istiadat"],
+            correct: 1,
+            explanation: "Struktur vertikal masyarakat dilihat dari perbedaan kelas sosial."
+        }, {
+            id: 4,
+            question: "Komponen dalam struktur pariwisata yang berhubungan dengan soal perizinan, visa, paspor, migrasi, pengelolaan, pengawasan, dan destinasi wisata secara langsung adalah ....",
+            options: ["A. pemandu wisata", "B. pemerintah", "C. masyarakat lokal", "D. NGOs (Non-Government Organizations) atau lembaga di luar pemerintah"],
+            correct: 1,
+            explanation: "Pemerintah berperan dalam perizinan, visa, paspor, dan pengawasan destinasi wisata."
+        }, {
+            id: 5,
+            question: "Pengembangan industri gedung pencakar langit yang menunjukkan kemegahan bangunan di beberapa negara sehingga dapat menarik minat wisatawan untuk menikmati kemegahannya termasuk pada penggolongan industri ....",
+            options: ["A. otomotif", "B. ekstraktif", "C. konstruksi", "D. manufaktur"],
+            correct: 2,
+            explanation: "Industri konstruksi mencakup pembangunan gedung pencakar langit."
+        }, {
+            id: 6,
+            question: "Salah satu bentuk penelitian interaksi wisatawan dengan masyarakat lokal yaitu kegiatan one day trip yang dilakukan oleh wisatawan dengan penduduk, misalnya makan bersama setelah itu kembali ke tempat akomodasi. Kegiatan ini termasuk pada kategori ....",
+            options: ["A. tanpa interaksi langsung", "B. interaksi setengah langsung", "C. interaksi langsung", "D. pencegahan interaksi langsung"],
+            correct: 2,
+            explanation: "Makan bersama merupakan interaksi langsung antara wisatawan dan penduduk."
+        }, {
+            id: 7,
+            question: "Sikap masyarakat lokal terhadap wisatawan pada tahap awal menerima dengan baik dan penuh harapan termasuk pada tahapan ....",
+            options: ["A. euphoria", "B. apathy", "C. annoyance", "D. antagonism"],
+            correct: 0,
+            explanation: "Tahap euphoria ditandai dengan penerimaan dan harapan positif terhadap wisatawan."
+        }, {
+            id: 8,
+            question: "Rangkaian dinding-dinding raksasa yang memanjang mengikuti bentuk pegunungan Tiongkok Utara yang membentang dari timur ke barat merupakan tujuan pariwisata yang dikenal sebagai ....",
+            options: ["A. The Great Wall", "B. Benteng China", "C. Bukit China", "D. Tembok Ratapan"],
+            correct: 0,
+            explanation: "The Great Wall adalah Tembok Besar Tiongkok yang terkenal."
+        }, {
+            id: 9,
+            question: "Dimensi sosial pariwisata yang berkaitan dengan interaksi antara individu dan kelompok dalam konteks pariwisata adalah ....",
+            options: ["A. dimensi ekonomi", "B. motif wisata", "C. dimensi sosial", "D. individu dan kelompok dalam pariwisata"],
+            correct: 2,
+            explanation: "Dimensi sosial membahas interaksi individu dan kelompok dalam pariwisata."
+        }, {
+            id: 10,
+            question: "Pelayanan publik yang profesional lebih mengutamakan pada pencapaian tujuan dan sasaran. Ini merupakan ciri pelayanan publik yang ....",
+            options: ["A. efektif", "B. efisien", "C. responsif", "D. adaptif"],
+            correct: 0,
+            explanation: "Efektif berarti pelayanan berorientasi pada pencapaian tujuan dan sasaran."
+        }, {
+            id: 11,
+            question: "Kekurangan dari pendekatan yang lebih menekankan pada perasaan, emosi, dan nilai-nilai individu saat mengkaji konsep kepercayaan di masyarakat adalah ....",
+            options: ["A. memiliki atribut kolektif dengan tingkat kepercayaan rendah karena minimnya fleksibilitas", "B. ruang lingkup kajian yang terlalu besar", "C. terlalu fokus mengkaji individu secara psikologis sehingga mereduksi sisi sosiologisnya", "D. tingkat kepercayaan yang kuat antar anggota masyarakat"],
+            correct: 2,
+            explanation: "Pendekatan psikologis individu mereduksi aspek sosiologis kepercayaan."
+        }, {
+            id: 12,
+            question: "Dalam proses interaksi sosial, ketika seseorang memberikan suatu pandangan atau sikap kemudian diterima oleh orang lain, termasuk pada faktor ....",
+            options: ["A. imitasi", "B. sugesti", "C. identifikasi", "D. simpati"],
+            correct: 1,
+            explanation: "Sugesti adalah proses pemberian pandangan yang diterima oleh orang lain."
+        }, {
+            id: 13,
+            question: "Interaksi pariwisata dalam suatu bentuk hubungan yang menjadikan basis sosial budaya sebagai modalnya termasuk pada interaksi ....",
+            options: ["A. bisnis", "B. politik", "C. kultural", "D. struktural"],
+            correct: 2,
+            explanation: "Interaksi kultural berbasis pada sosial budaya sebagai modal."
+        }, {
+            id: 14,
+            question: "Keberadaan kota-kota dagang dan industri yang selalu ramai membutuhkan tempat untuk beristirahat guna mengembalikan kesegaran rohani dan jasmani. Hal ini berhubungan dengan kepariwisataan tentang ....",
+            options: ["A. undang-undang yang berhubungan dengan sosial", "B. pendidikan dan perasaan ingin tahu", "C. urbanisasi", "D. hasrat untuk meniru"],
+            correct: 2,
+            explanation: "Urbanisasi menciptakan kebutuhan akan tempat istirahat dan rekreasi."
+        }, {
+            id: 15,
+            question: "Teori yang menjelaskan bahwa masyarakat berkembang dari bentuk sederhana ke bentuk yang lebih kompleks adalah ....",
+            options: ["A. siklus", "B. equilibrium", "C. evolusi", "D. konflik"],
+            correct: 2,
+            explanation: "Teori evolusi menggambarkan perkembangan masyarakat dari sederhana ke kompleks."
+        }, {
+            id: 16,
+            question: "Unsur-unsur yang harus ada sebagai dasar pengukuran Indeks Kepuasan Masyarakat (IKM) sangat penting untuk menilai kinerja pelayanan. Salah satu unsur yang harus ada dalam pengukuran IKM adalah ....",
+            options: ["A. prosedur", "B. waktu pelayanan", "C. biaya/tarif", "D. persyaratan"],
+            correct: 0,
+            explanation: "Prosedur adalah salah satu unsur dasar dalam pengukuran IKM."
+        }, {
+            id: 17,
+            question: "Empat komponen pembentuk sistem kepariwisataan menurut Mill dan Morrison, di antaranya adalah pemasaran yang artinya ....",
+            options: ["A. mencakup faktor yang memengaruhi pasar dengan menekankan pada perilaku pasar", "B. mencakup proses dan prosedur yang dilakukan oleh destinasi pariwisata dalam pembangunan dan mempertahankan keberlanjutan kepariwisataan", "C. fokus pada pergerakan wisatawan, model transportasi, dan segmen pasar", "D. memfokuskan pada strategi bagaimana pengelola merencanakan, mempromosikan, dan mendistribusikan orang dan jasa kepada wisatawan"],
+            correct: 3,
+            explanation: "Pemasaran dalam pariwisata berfokus pada strategi perencanaan, promosi, dan distribusi."
+        }, {
+            id: 18,
+            question: "Kondisi yang dapat menyebabkan perubahan pada fenomena masyarakat dalam konteks perubahan sosial budaya wisata adalah ....",
+            options: ["A. aspek kependudukan", "B. penemuan baru atau inovasi", "C. pertentangan atau konflik", "D. aspek revolusi"],
+            correct: 1,
+            explanation: "Inovasi dan penemuan baru mendorong perubahan sosial budaya."
+        }, {
+            id: 19,
+            question: "Komponen utama dalam sistem kepariwisataan mencakup wisatawan atau pengunjung yang memiliki keinginan dan kemampuan untuk melakukan perjalanan wisata. Hal ini termasuk pada ....",
+            options: ["A. permintaan", "B. ketersediaan", "C. perantara", "D. penghubung"],
+            correct: 0,
+            explanation: "Wisatawan dengan keinginan dan kemampuan merupakan aspek permintaan."
+        }, {
+            id: 20,
+            question: "Secara vertikal struktur masyarakat dapat dilihat dengan semakin berkembangnya polaritas sosial berdasarkan kekuatan, kekuasaan, dan kekayaan. Hal tersebut merupakan karakteristik masyarakat majemuk, yaitu ....",
+            options: ["A. segmentasi kelompok yang memiliki subkebudayaan yang berbeda", "B. struktur sosial yang terbagi ke dalam lembaga yang bersifat nonkomplementer", "C. kurang berkembangnya konsensus antar anggota terhadap nilai-nilai dasar", "D. terjadinya dominasi politik oleh kelompok satu dengan kelompok lainnya"],
+            correct: 3,
+            explanation: "Dominasi politik oleh satu kelompok adalah karakteristik masyarakat majemuk."
+        }, {
+            id: 21,
+            question: "Layanan wisata mengutamakan nilai dan norma layanan yang dapat dipercaya serta memberikan jaminan kepuasan kepada pelanggan. Pernyataan tersebut merupakan prinsip ....",
+            options: ["A. kepastian", "B. kenyamanan", "C. kesederhanaan", "D. kemudahan"],
+            correct: 0,
+            explanation: "Prinsip kepastian menjamin kepercayaan dan kepuasan pelanggan."
+        }, {
+            id: 22,
+            question: "Wisatawan sering didorong untuk belajar dan menggunakan bahasa lokal untuk membangun hubungan yang lebih baik antara wisatawan dan penduduk lokal. Hal ini termasuk pada karakteristik fakta sosial yang bersifat ....",
+            options: ["A. eksternal pada individu", "B. memaksa (coercive)", "C. umum (universal)", "D. budaya (culture)"],
+            correct: 0,
+            explanation: "Fakta sosial bersifat eksternal terhadap individu, termasuk penggunaan bahasa lokal."
+        }, {
+            id: 23,
+            question: "Dampak pengembangan pariwisata terhadap alam sering kali menjadi perhatian utama, terutama ketika pengelolaannya tidak dilakukan secara berkelanjutan. Tiga dampak utama yang sering diidentifikasi adalah berkurangnya sumber daya alam, peningkatan polusi, dan dampak fisik yang merusak kawasan. Pernyataan yang paling tepat menggambarkan dampak tersebut adalah ....",
+            options: ["A. Pengembangan pariwisata yang tidak terencana dapat menyebabkan berkurangnya sumber daya alam, peningkatan polusi, dan dampak fisik yang merusak kawasan, yang semuanya berkontribusi pada kerusakan lingkungan.", "B. Dampak positif dari pariwisata selalu lebih besar daripada dampak negatif yang ditimbulkan terhadap alam sehingga tidak perlu khawatir tentang pengelolaan sumber daya.", "C. Pengembangan pariwisata tidak berpengaruh pada kualitas lingkungan karena semua kegiatan pariwisata dilakukan dengan memperhatikan keberlanjutan.", "D. Kerusakan lingkungan akibat pariwisata hanya terjadi di kawasan terpencil dan tidak memengaruhi daerah yang lebih berkembang."],
+            correct: 0,
+            explanation: "Pernyataan A paling tepat menggambarkan dampak negatif pariwisata yang tidak terencana."
+        }, {
+            id: 24,
+            question: "Pengembangan daerah wisata selain bersumber dari keuangan daerah atau pemerintah juga bersumber dari investasi sebagai pembiayaan. Hal ini sesuai dengan aspek ....",
+            options: ["A. destinasi wisata", "B. transportasi", "C. pemasaran pariwisata", "D. sumber dana"],
+            correct: 3,
+            explanation: "Sumber dana mencakup keuangan pemerintah dan investasi."
+        }, {
+            id: 25,
+            question: "Asas dasar yang harus diperhatikan dalam penawaran produk wisata adalah daya tarik pada daerah tujuan wisata berupa alam, kondisi, dan budaya masyarakat. Asas ini termasuk pada ....",
+            options: ["A. akses transportasi", "B. amenities (fasilitas)", "C. ancillary (kelembagaan)", "D. attraction"],
+            correct: 3,
+            explanation: "Attraction adalah daya tarik wisata berupa alam, kondisi, dan budaya."
+        }, {
+            id: 26,
+            question: "Struktur kepariwisataan yang biasanya meliputi pihak-pihak yang menjadi penunjang utama kegiatan wisata yaitu ....",
+            options: ["A. jaringan travel wisata", "B. non-government organization", "C. infrastruktur", "D. wisatawan"],
+            correct: 2,
+            explanation: "Infrastruktur merupakan penunjang utama kegiatan wisata."
+        }, {
+            id: 27,
+            question: "Perubahan sosial cenderung lebih mudah terjadi dan cepat diterima oleh tipikal masyarakat yang ....",
+            options: ["A. kelompok masyarakat dengan pemikiran tradisional", "B. majemuk atau heterogen", "C. perkembangan IPTEK yang lebih lambat", "D. memiliki prasangka terhadap hal-hal baru"],
+            correct: 1,
+            explanation: "Masyarakat majemuk atau heterogen lebih mudah menerima perubahan."
+        }, {
+            id: 28,
+            question: "Pengembangan pariwisata dapat memberikan dampak yang beragam bagi masyarakat lokal. Pernyataan yang paling tepat mengenai dampak positif dan negatif dari pengembangan pariwisata adalah ....",
+            options: ["A. Pengembangan pariwisata hanya memberikan dampak positif berupa peningkatan lapangan kerja bagi masyarakat lokal.", "B. Dampak negatif dari pengembangan pariwisata termasuk kerusakan lingkungan dan hilangnya nilai-nilai budaya masyarakat.", "C. Pengembangan pariwisata tidak memengaruhi ekonomi masyarakat lokal.", "D. Dampak positif dan negatif dari pengembangan pariwisata selalu seimbang dan tidak saling memengaruhi."],
+            correct: 1,
+            explanation: "Dampak negatif pariwisata meliputi kerusakan lingkungan dan hilangnya nilai budaya."
+        }, {
+            id: 29,
+            question: "GBHN merilis empat misi strategis sektor kepariwisataan di Indonesia yang salah satunya adalah misi ekonomi. Kondisi yang paling sesuai untuk menggambarkan misi ekonomi sektor pariwisata menurut GBHN adalah ....",
+            options: ["A. Tari Kecak, Tari Pendet, dan atraksi wisata di Pulau Bali sudah banyak dikenal oleh wisatawan dunia.", "B. Menumbuhkan rasa saling memiliki satu sama lainnya.", "C. Mulai terbukanya lowongan kerja di sektor wisata, terutama pada bidang jasa pelayanan wisata.", "D. Pariwisata menjadi sektor andalan di Indonesia untuk mendapatkan devisa negara."],
+            correct: 3,
+            explanation: "Misi ekonomi pariwisata adalah menjadikan sektor pariwisata sebagai andalan devisa negara."
+        }, {
+            id: 30,
+            question: "Hubungan antara tanah dan masyarakat serta nilai sosial dapat ditumbuhkembangkan dengan baik apabila ....",
+            options: ["A. masyarakat mengelola tanah dengan berbagai cara yang digunakan untuk mendapatkan keuntungan", "B. menciptakan saling ketergantungan yang menguntungkan semua pihak secara berkesinambungan", "C. penebangan dan pembakaran hutan lindung seluas-luasnya sebagai tempat rekreasi di pegunungan", "D. perambahan tata alam dilaksanakan untuk mengejar keuntungan perekonomian yang besar"],
+            correct: 1,
+            explanation: "Saling ketergantungan yang berkesinambungan memperkuat hubungan tanah dan masyarakat."
+        }, {
+            id: 31,
+            question: "Bentuk-bentuk kejahatan dalam masyarakat memiliki berbagai bentuk yang beragam sesuai dengan kemajuan teknologi yang berkembang dalam masyarakat. Kejahatan modern memiliki kriteria di antaranya yaitu ....",
+            options: ["A. kejahatan yang dilakukan sehari-hari pada masyarakat umum", "B. dilakukan dengan modus berkisar pada persoalan kebutuhan hidup", "C. kejahatan yang dilakukan dengan modus yang lebih kompleks", "D. tidak menggunakan alat bantu yang canggih"],
+            correct: 2,
+            explanation: "Kejahatan modern menggunakan modus yang lebih kompleks dan canggih."
+        }, {
+            id: 32,
+            question: "Konsep sosiologi pariwisata mencakup berbagai aspek yang saling berinteraksi, termasuk dampak sosial dan budaya dari kegiatan pariwisata. Salah satu bentuk globalisasi pariwisata yang terjadi saat ini adalah ....",
+            options: ["A. pengembangan destinasi pariwisata yang terisolasi", "B. interaksi sosial yang melibatkan wisatawan dan masyarakat lokal", "C. penyebaran informasi dan promosi pariwisata melalui fenomena dunia maya", "D. penutupan tempat wisata selama musim liburan"],
+            correct: 2,
+            explanation: "Penyebaran informasi dan promosi melalui dunia maya adalah bentuk globalisasi pariwisata."
+        }, {
+            id: 33,
+            question: "Transparansi dari organisasi sosial merupakan keadaan yang dapat memunculkan budaya kepercayaan. Hal ini karena ....",
+            options: ["A. ketersediaan informasi asosiasi atau organisasi memberikan rasa aman dan prediktabilitas", "B. perencanaan organisasi tidak kompeten dan hasilnya tidak terlihat sehingga terputus hubungan", "C. ketidakpastian harapan sehingga tidak ada prediksi terhadap kegagalan organisasi", "D. prinsip operasi organisasi tersembunyi dari pandangan serta dikelilingi oleh selubung rahasia"],
+            correct: 0,
+            explanation: "Transparansi memberikan rasa aman dan prediktabilitas bagi anggota."
+        }, {
+            id: 34,
+            question: "Sosiologi dikenali sebagai ilmu pengetahuan yang berparadigma ganda. Salah satu paradigma sosiologi ialah paradigma definisi sosial. Berikut yang termasuk ke dalam paradigma definisi sosial yaitu ....",
+            options: ["A. evolusi", "B. struktural fungsional", "C. pertukaran sosial", "D. interaksionisme simbolik"],
+            correct: 3,
+            explanation: "Interaksionisme simbolik termasuk paradigma definisi sosial."
+        }, {
+            id: 35,
+            question: "Wisatawan yang bepergian ke daerah tujuan wisata dengan tujuan khusus, misalnya untuk kepentingan studi, termasuk jenis wisatawan ....",
+            options: ["A. local tourist", "B. holiday tourist", "C. common interest tourist", "D. individual tourist"],
+            correct: 2,
+            explanation: "Common interest tourist adalah wisatawan dengan tujuan khusus seperti studi."
+        }, {
+            id: 36,
+            question: "Kebijakan pembangunan pariwisata yang diterapkan oleh pemerintah bertujuan untuk menciptakan lingkungan yang mendukung pertumbuhan sektor pariwisata serta memastikan bahwa semua pihak yang terlibat, termasuk masyarakat lokal, mendapatkan manfaat dari kegiatan tersebut. Tujuan kebijakan pembangunan pariwisata adalah ....",
+            options: ["A. meningkatkan keuntungan ekonomi hanya bagi investor besar", "B. menjamin manfaat sosial dan ekonomi bagi negara dan daerah", "C. mengabaikan kondisi sosial budaya masyarakat lokal", "D. mengurangi partisipasi masyarakat dalam pengembangan pariwisata"],
+            correct: 1,
+            explanation: "Tujuan kebijakan pariwisata adalah menjamin manfaat sosial dan ekonomi bagi negara dan daerah."
+        }, {
+            id: 37,
+            question: "Teori siklus dalam konteks pariwisata menandakan pola perubahan sosial yang ....",
+            options: ["A. menuju ke arah yang menjadi semua impian masyarakat", "B. jarang ditemukan pada masyarakat tertentu", "C. ada proses berkembang, kemudian hilang dan akan muncul kembali", "D. membawa kemunduran untuk perkembangan masyarakat"],
+            correct: 2,
+            explanation: "Teori siklus menggambarkan proses berkembang, hilang, dan muncul kembali."
+        }, {
+            id: 38,
+            question: "Pengembangan pariwisata memengaruhi beberapa bidang pokok yang penting dalam kehidupan masyarakat. Berikut yang relevan dengan bidang lingkungan hidup adalah ....",
+            options: ["A. pariwisata dapat meningkatkan pendapatan daerah melalui devisa dan menciptakan lapangan kerja baru", "B. interaksi antara wisatawan dan penduduk lokal dapat meningkatkan pemahaman dan toleransi antarbudaya", "C. pariwisata dapat membantu melestarikan dan mempromosikan budaya lokal melalui festival, kerajinan tangan, dan pertunjukan seni", "D. pengembangan pariwisata yang berkelanjutan dapat mendukung konservasi alam dan keanekaragaman hayati"],
+            correct: 3,
+            explanation: "Pariwisata berkelanjutan mendukung konservasi alam dan keanekaragaman hayati."
+        }, {
+            id: 39,
+            question: "Kegiatan pariwisata berkaitan dengan kondisi utama sebagai kebutuhan dan tuntutan dalam melakukan pembangunan, di antaranya yaitu perkembangan pengetahuan dan daya beli masyarakat yang semakin membaik sehingga dapat melakukan wisata dengan mudah. Kondisi tersebut termasuk pada aspek ....",
+            options: ["A. kondisi perubahan", "B. keragaman masyarakat yang semakin kompleks", "C. kondisi alam mempunyai banyak ketidakpastian", "D. kondisi alam mempunyai banyak kepastian"],
+            correct: 0,
+            explanation: "Perkembangan pengetahuan dan daya beli merupakan kondisi perubahan."
+        }, {
+            id: 40,
+            question: "Ruang lingkup sosiologi pariwisata terbagi dalam beberapa kelompok, di antaranya yaitu kajian organisasi perjalanan. Kegiatan yang termasuk dalam kajian ini adalah ....",
+            options: ["A. fasilitas akomodasi", "B. pemaketan perjalanan wisata", "C. peningkatan manfaat sosial", "D. evaluasi perkembangan pariwisata"],
+            correct: 1,
+            explanation: "Pemaketan perjalanan wisata termasuk kajian organisasi perjalanan."
+        }, {
+            id: 41,
+            question: "Sosiologi sebagai ilmu pengetahuan dalam melakukan penelitian terhadap fenomena atau perilaku masyarakat berdasarkan observasi yang dilakukan oleh peneliti secara menyeluruh dalam kurun waktu tertentu. Kriteria tersebut bersifat ....",
+            options: ["A. empiris", "B. teoretis", "C. kumulatif", "D. non-etis"],
+            correct: 0,
+            explanation: "Penelitian berdasarkan observasi bersifat empiris."
+        }, {
+            id: 42,
+            question: "Peluang bagi pelaku pariwisata dalam mengembangkan kegiatan wisata ramah muslim di antaranya adalah ....",
+            options: ["A. masyarakat yang Islamophobia", "B. gender dan jenis kelamin", "C. standar halal yang parsial", "D. potensi wisata halal yang besar"],
+            correct: 3,
+            explanation: "Potensi wisata halal yang besar merupakan peluang pengembangan."
+        }, {
+            id: 43,
+            question: "Pendekatan penelitian sosiologi pariwisata dapat menggunakan kualitatif dan kuantitatif. Salah satu kriteria dari penelitian kualitatif yaitu ....",
+            options: ["A. pencarian data melalui sampling dan pengukuran", "B. menggunakan uji hipotesis dengan statistik inferensial", "C. mengungkapkan makna-makna masalah sosial", "D. melihat pengaruh antarvariabel dalam permasalahan sosial"],
+            correct: 2,
+            explanation: "Penelitian kualitatif mengungkap makna-makna masalah sosial."
+        }, {
+            id: 44,
+            question: "Sosiologi pariwisata memberikan informasi kepada masyarakat mengenai penginapan atau tempat tinggal sementara yang dapat digunakan selama melakukan wisata sebagai objek material wisata. Kajian tersebut masuk pada bidang jasa ....",
+            options: ["A. akomodasi (accommodation service)", "B. transportasi (passenger transport service)", "C. penyediaan makanan dan minuman (food and beverage serving service)", "D. pagelaran budaya (cultural service)"],
+            correct: 0,
+            explanation: "Penginapan termasuk dalam jasa akomodasi."
+        }, {
+            id: 45,
+            question: "Dalam konteks pembangunan pariwisata, partisipasi masyarakat dapat dibedakan menjadi dua jenis yaitu horizontal dan vertikal. Pernyataan yang paling tepat menggambarkan perbedaan antara partisipasi horizontal dan vertikal adalah ....",
+            options: ["A. partisipasi horizontal melibatkan masyarakat dalam perencanaan dan pelaksanaan proyek, sedangkan partisipasi vertikal hanya melibatkan pemerintah dalam pengambilan keputusan", "B. partisipasi horizontal terjadi antara kelompok masyarakat yang berbeda, sedangkan partisipasi vertikal melibatkan interaksi antara masyarakat dan pemerintah", "C. partisipasi horizontal lebih fokus pada aspek ekonomi, sedangkan partisipasi vertikal lebih berhubungan dengan aspek sosial", "D. partisipasi horizontal tidak memerlukan izin dari pemerintah, sedangkan partisipasi vertikal selalu memerlukan izin resmi"],
+            correct: 1,
+            explanation: "Partisipasi horizontal antar kelompok masyarakat, vertikal antara masyarakat dan pemerintah."
+        }, {
+            id: 46,
+            question: "Subkelas motif wisata dan tipe wisatawan dengan tujuan untuk mengumpulkan pengalaman sebanyak-banyaknya, mendengar serta menikmati berbagai hal yang menarik perhatian secara berpindah-pindah termasuk pada motif ....",
+            options: ["A. olahraga", "B. kebudayaan", "C. rekreasi", "D. tamasya atau bersenang-senang"],
+            correct: 3,
+            explanation: "Motif tamasya bertujuan mengumpulkan pengalaman dan menikmati hal menarik."
+        }, {
+            id: 47,
+            question: "Wisatawan yang melakukan perjalanan ke daerah tujuan wisata dengan tujuan untuk bersenang-senang atau liburan termasuk pada jenis wisatawan ....",
+            options: ["A. holiday tourist", "B. business tourist", "C. group tourist", "D. individual tourist"],
+            correct: 0,
+            explanation: "Holiday tourist adalah wisatawan liburan untuk bersenang-senang."
+        }, {
+            id: 48,
+            question: "Perkembangan struktur sosial politik masyarakat dapat dikaji berdasarkan ....",
+            options: ["A. pola masyarakat feodal-agraris ke industri-demokratis", "B. pola masyarakat agraris ke pola masyarakat industrial", "C. pembagian kerja dan spesialisasi pekerjaan dalam masyarakat", "D. spesialisasi pekerjaan masyarakat berdasarkan nilai dan norma"],
+            correct: 0,
+            explanation: "Struktur sosial politik berkembang dari feodal-agraris ke industri-demokratis."
+        }, {
+            id: 49,
+            question: "Komponen dalam struktur pariwisata terdapat wilayah destinasi yang memiliki karakteristik berbeda sesuai dengan daerahnya. Hal ini merupakan struktur dari ....",
+            options: ["A. pemandu wisata", "B. pemerintah", "C. masyarakat lokal", "D. NGOs (Non-Government Organizations) atau lembaga di luar pemerintah"],
+            correct: 2,
+            explanation: "Masyarakat lokal memiliki karakteristik destinasi yang berbeda-beda."
+        }, {
+            id: 50,
+            question: "Sehimpunan bidang usaha yang bergerak dalam menyajikan dan memberikan berbagai jasa dan barang yang dibutuhkan oleh tamu adalah pengertian dari ....",
+            options: ["A. pariwisata", "B. agrowisata", "C. industri wisata", "D. layanan wisata"],
+            correct: 2,
+            explanation: "Industri wisata adalah himpunan usaha yang menyajikan jasa dan barang untuk tamu."
+        }, {
+            id: 51,
+            question: "Danang merupakan mahasiswa semester akhir Universitas Terbuka. Saat ini Danang yang tinggal di Bali sedang melakukan penelitian mengenai interaksi sosial antara masyarakat lokal dan wisatawan mancanegara di salah satu objek wisata di Pulau Bali. Langkah pertama yang harus dilakukan Danang demi menyelesaikan penelitiannya adalah ....",
+            options: ["A. melakukan wawancara atau observasi secara langsung kepada pihak yang terlibat dalam interaksi tersebut", "B. menentukan metodologi penelitian", "C. merumuskan masalah penelitian", "D. menuliskan latar belakang permasalahan"],
+            correct: 2,
+            explanation: "Langkah pertama penelitian adalah merumuskan masalah penelitian."
+        }, {
+            id: 52,
+            question: "Beberapa waktu belakangan ini sempat viral di media sosial video seorang wisatawan asing yang nyasar ke acara hajatan warga pedesaan karena salah mengartikan bunyi musik yang terdengar sebagai festival daerah. Respons warga terlihat sangat ramah, menyambut kedatangan wisatawan tersebut, dan mempersilahkannya ikut makan dalam acara hajatan. Kondisi ini jika dikaji melalui topik sikap masyarakat lokal terhadap wisatawan termasuk sebagai ....",
+            options: ["A. sympathy", "B. antagonism", "C. annoyance", "D. euphoria"],
+            correct: 3,
+            explanation: "Sikap ramah dan antusias warga mencerminkan tahap euphoria."
+        }, {
+            id: 53,
+            question: "Program utama Kementerian Kebudayaan dan Pariwisata Indonesia sebagai orientasi pembangunan pariwisata ke arah potensi dominan, di antaranya yaitu ....",
+            options: ["A. mendukung masyarakat untuk melakukan pariwisata ke berbagai negara", "B. menaikkan biaya bagi wisatawan asing yang akan berwisata ke Indonesia", "C. mengaktifkan perwakilan pariwisata asing serta kampanye citra Indonesia", "D. menghadirkan wisata Disneyland ke Indonesia untuk menarik wisatawan"],
+            correct: 2,
+            explanation: "Mengaktifkan perwakilan pariwisata asing dan kampanye citra Indonesia adalah program utama."
+        }, {
+            id: 54,
+            question: "Pertemuan antara pihak pemerintah dengan masyarakat untuk mensosialisasikan masalah kepariwisataan biasanya akan menemui hambatan di dalamnya. Yang tidak termasuk ke dalam hambatan dalam sosialisasi kepariwisataan ialah ....",
+            options: ["A. pendidikan", "B. gender", "C. agama", "D. ras dan etnis"],
+            correct: 1,
+            explanation: "Gender tidak termasuk hambatan dalam sosialisasi kepariwisataan."
+        }, {
+            id: 55,
+            question: "Poin yang paling menjadi kekurangan utama dalam pelayanan publik khususnya di Indonesia ialah ....",
+            options: ["A. prosedur yang berbelit-belit", "B. pelaksanaan pelayanan masyarakat yang tidak tepat waktu", "C. pulang lebih awal sebelum jam kerja yang ditetapkan oleh aturan", "D. kurang responsif dengan kebutuhan masyarakat"],
+            correct: 0,
+            explanation: "Prosedur berbelit-belit adalah kekurangan utama pelayanan publik di Indonesia."
+        }, {
+            id: 56,
+            question: "Pendekatan yang digunakan dalam mengkaji konsep kepercayaan di masyarakat di antaranya yaitu menyatakan bahwa kepercayaan dipandang sebagai modal sosial pada komunitas tertentu yang memiliki ikatan kepercayaan yang kuat. Jenis pendekatan ini dapat diterapkan pada skala ....",
+            options: ["A. mikro", "B. makro", "C. mikro dan makro", "D. individu"],
+            correct: 2,
+            explanation: "Pendekatan kepercayaan sebagai modal sosial dapat diterapkan pada skala mikro dan makro."
+        }, {
+            id: 57,
+            question: "Seseorang yang merasa tertarik pada pihak lain serta adanya keinginan untuk memahami pihak lain dan melakukan kerja sama ketika berlangsungnya interaksi sosial termasuk faktor ....",
+            options: ["A. sugesti", "B. imitasi", "C. identifikasi", "D. simpati"],
+            correct: 3,
+            explanation: "Simpati adalah ketertarikan dan keinginan memahami serta bekerja sama."
+        }, {
+            id: 58,
+            question: "Interaksi pariwisata melibatkan berbagai aspek. Pernyataan yang paling tepat menggambarkan interaksi bisnis dalam konteks pariwisata adalah ....",
+            options: ["A. pertukaran budaya antara wisatawan dan penduduk lokal", "B. kerja sama antara agen perjalanan dan hotel", "C. diskusi tentang kebijakan pariwisata di tingkat pemerintah", "D. kegiatan seni dan budaya yang melibatkan wisatawan"],
+            correct: 1,
+            explanation: "Kerja sama antara agen perjalanan dan hotel adalah contoh interaksi bisnis."
+        }, {
+            id: 59,
+            question: "Keinginan seseorang untuk mengalami kesan-kesan liburan yang indah dan memuaskan seperti yang dialami oleh para tetangga, teman, saudara, atau orang-orang kaya berhubungan dengan kepariwisataan faktor ....",
+            options: ["A. undang-undang yang berhubungan dengan sosial", "B. pendidikan dan perasaan ingin tahu", "C. urbanisasi", "D. hasrat untuk meniru"],
+            correct: 3,
+            explanation: "Hasrat untuk meniru pengalaman liburan orang lain mendorong perjalanan wisata."
+        }, {
+            id: 60,
+            question: "Teori yang menempatkan variabel latar belakang sejarah sebagai faktor penting dengan menekankan proses serentetan lingkaran yang tidak berujung merupakan pemikiran teori ....",
+            options: ["A. revolusi", "B. evolusi", "C. siklus", "D. equilibrium"],
+            correct: 2,
+            explanation: "Teori siklus menekankan proses lingkaran yang tidak berujung."
+        }, {
+            id: 61,
+            question: "Maksud maklumat pelayanan dalam dasar pengukuran Indeks Kepuasan Masyarakat yaitu ....",
+            options: ["A. sikap petugas dalam memberikan pelayanan kepada pengunjung wisata", "B. kemampuan yang dimiliki oleh pelaksana meliputi pengetahuan, keahlian, dan pengalaman", "C. hasil pelayanan yang diberikan dan diterima sesuai dengan ketentuan yang ditetapkan", "D. pernyataan kesanggupan dan kewajiban penyelenggara untuk melaksanakan pelayanan sesuai dengan standar pelayanan"],
+            correct: 3,
+            explanation: "Maklumat pelayanan adalah pernyataan kesanggupan dan kewajiban penyelenggara."
+        }, {
+            id: 62,
+            question: "Proses dan prosedur yang dilakukan oleh tujuan pariwisata dalam pembangunan dan mempertahankan keberlanjutan kepariwisataan merupakan pembentuk sistem kepariwisataan komponen ....",
+            options: ["A. market", "B. marketing", "C. travel", "D. destination"],
+            correct: 3,
+            explanation: "Destination adalah komponen yang mencakup proses pembangunan dan keberlanjutan."
+        }, {
+            id: 63,
+            question: "Perjalanan wisata semakin lama selalu mengalami perubahan. Contohnya semakin banyak wisatawan dengan minat khusus seperti dark tourism dan semacamnya. Kawasan Lubang Buaya di Indonesia juga menjadi salah satu tujuan wisatawan untuk mempelajari peristiwa bersejarah nasional yang disebabkan oleh ....",
+            options: ["A. pertentangan atau konflik", "B. penemuan baru atau inovasi", "C. bencana alam atau peperangan", "D. kependudukan"],
+            correct: 0,
+            explanation: "Lubang Buaya berkaitan dengan peristiwa sejarah akibat pertentangan atau konflik."
+        }, {
+            id: 64,
+            question: "Tiga komponen utama dalam sistem kepariwisataan yang saling berinteraksi untuk menciptakan pengalaman wisata adalah ....",
+            options: ["A. permintaan, ketersediaan, dan akomodasi", "B. promosi, transportasi, dan perantara", "C. permintaan, ketersediaan, dan perantara", "D. aktivitas, infrastruktur, dan kebijakan"],
+            correct: 0,
+            explanation: "Tiga komponen utama: permintaan, ketersediaan, dan akomodasi."
+        }, {
+            id: 65,
+            question: "Suatu masyarakat yang terdiri atas dua atau lebih elemen yang hidup sendiri-sendiri tanpa ada pembauran satu sama lain yang berada pada satu kekuasaan politik dikenal dengan istilah masyarakat ....",
+            options: ["A. tunggal", "B. majemuk", "C. homogen", "D. seragam"],
+            correct: 1,
+            explanation: "Masyarakat majemuk terdiri dari elemen yang hidup sendiri tanpa pembauran."
+        }, {
+            id: 66,
+            question: "Keluhan dari wisatawan terhadap layanan wisata seperti ketidaksesuaian antara biaya yang dikeluarkan wisatawan dengan realitas layanan sehingga menimbulkan kekecewaan termasuk pada kategori keluhan ....",
+            options: ["A. mekanis dari struktur layanan bersifat birokratis", "B. sikap petugas layanan", "C. mutu layanan", "D. tidak lazim"],
+            correct: 2,
+            explanation: "Ketidaksesuaian biaya dengan realitas layanan termasuk keluhan mutu layanan."
+        }, {
+            id: 67,
+            question: "Fakta sosial memiliki pola yang dapat diukur secara ilmiah dan dapat dianalisis menggunakan metode kuantitatif dan kualitatif. Pendapat ini merupakan karakteristik fakta sosial yaitu ....",
+            options: ["A. eksternal", "B. bersifat memaksa", "C. kemandirian", "D. keteraturan"],
+            correct: 3,
+            explanation: "Fakta sosial memiliki keteraturan yang dapat diukur dan dianalisis."
+        }, {
+            id: 68,
+            question: "Pencemaran udara karena kesalahan penyelenggaraan wisata terkadang mengancam kesehatan masyarakat sekitar. Hal tersebut di antaranya disebabkan oleh ....",
+            options: ["A. pencemaran polusi udara dari pembakaran lahan sebagai dampak dari pengembangan industri pariwisata", "B. dibangunnya rumah-rumah kaca di kawasan pariwisata sebagai representasi bangunan modern untuk wisatawan", "C. pengalihan sumber daya air masyarakat lokal dan pertanian setempat untuk memenuhi fasilitas akomodasi wisatawan", "D. terjadinya degradasi kawasan pesisir karena wisatawan berjalan di kawasan terumbu karang dalam waktu cepat"],
+            correct: 0,
+            explanation: "Pembakaran lahan untuk pengembangan pariwisata menyebabkan pencemaran udara."
+        }, {
+            id: 69,
+            question: "Pariwisata modern menggunakan manajemen bisnis yang akurat dan terukur, mengonstruksikan seluruh kegiatan pada pengelolaan modern sehingga mempunyai manajemen dan konektivitas yang baik di antara jenis-jenis usaha pariwisata sebagai aspek ....",
+            options: ["A. destinasi wisata", "B. transportasi", "C. pemasaran pariwisata", "D. sumber dana"],
+            correct: 0,
+            explanation: "Destinasi wisata menggunakan manajemen modern dengan konektivitas antar usaha."
+        }, {
+            id: 70,
+            question: "Ketersediaan akomodasi seperti penukaran valas, pusat oleh-oleh, restoran, dan pendukung lainnya yang berhubungan dengan aktivitas wisatawan pada sebuah tujuan wisata termasuk pada asas dasar ....",
+            options: ["A. attraction", "B. akses transportasi", "C. amenities (fasilitas)", "D. ancillary (kelembagaan)"],
+            correct: 2,
+            explanation: "Amenities adalah fasilitas pendukung seperti restoran dan pusat oleh-oleh."
+        }, {
+            id: 71,
+            question: "Struktur dalam kegiatan pariwisata terdapat korporasi jaringan travel, airlines, korporasi hotel, dan lain-lain. Hal tersebut merupakan bagian dari struktur ....",
+            options: ["A. utama", "B. penunjang", "C. penentu", "D. pokok"],
+            correct: 1,
+            explanation: "Jaringan travel, airlines, dan hotel merupakan struktur penunjang pariwisata."
+        }, {
+            id: 72,
+            question: "Dalam konteks pariwisata terdapat berbagai faktor yang dapat memengaruhi perubahan sosial budaya. Faktor yang berpotensi menghambat perubahan sosial budaya dalam sektor pariwisata adalah ....",
+            options: ["A. masyarakat yang terbuka terhadap perubahan", "B. kebijakan pemerintah yang mendukung pengembangan pariwisata", "C. ketidakpuasan masyarakat terhadap kondisi sosial", "D. tradisi dan norma yang kuat dalam masyarakat"],
+            correct: 3,
+            explanation: "Tradisi dan norma yang kuat menghambat perubahan sosial budaya."
+        }, {
+            id: 73,
+            question: "Dampak positif dari pengembangan pariwisata yaitu ....",
+            options: ["A. berkembangnya pola hidup konsumtif", "B. terganggunya lingkungan hidup oleh wisatawan", "C. dikenalnya kebudayaan setempat oleh wisatawan", "D. ketimpangan sosial dan konflik"],
+            correct: 2,
+            explanation: "Pengenalan kebudayaan setempat kepada wisatawan adalah dampak positif."
+        }, {
+            id: 74,
+            question: "Perubahan sosial ekonomi dalam pariwisata dapat dilihat dari interaksi antara sektor pariwisata dan industri kapitalisme yang berpengaruh pada dinamika ekonomi. Komponen yang paling tepat untuk menjelaskan hal ini adalah pariwisata ....",
+            options: ["A. sebagai sektor yang terpisah dari ekonomi", "B. yang berintegrasi dengan industri kapitalisme", "C. yang tidak memengaruhi masyarakat lokal", "D. yang hanya berfokus pada aspek budaya"],
+            correct: 1,
+            explanation: "Pariwisata berintegrasi dengan industri kapitalisme dalam dinamika ekonomi."
+        }, {
+            id: 75,
+            question: "Salah satu sebab munculnya masalah di sektor pariwisata adalah aktivitas wisata yang lebih mengedepankan asas ekonomi ketimbang mempertimbangkan nilai sosial dan tata alam. Contoh nyata aktivitas wisata yang memperhatikan hubungan nilai sosial antara manusia dengan alamnya ialah ....",
+            options: ["A. pendaki yang membuang hajat di area mata air pegunungan", "B. melakukan pembatasan pada pengunjung wisata cagar alam atau taman nasional pada kurun waktu khusus", "C. mengadakan pertunjukan sirkus dengan hewan yang dilindungi", "D. penangkapan hewan-hewan langka sebagai objek pembelajaran saat berwisata ke kebun binatang"],
+            correct: 1,
+            explanation: "Pembatasan pengunjung cagar alam memperhatikan nilai sosial dan kelestarian alam."
+        }, {
+            id: 76,
+            question: "Kemajuan masyarakat dan IPTEK mengakibatkan kemajuan pada bentuk-bentuk kejahatan yang terjadi bahkan dalam cara melakukan kejahatan tersebut. Kejahatan konvensional memiliki kriteria di antaranya ....",
+            options: ["A. dilakukan dengan modus yang lebih kompleks", "B. menggunakan alat bantu yang canggih", "C. terorganisir dengan tujuan yang sangat luas", "D. berkisar pada persoalan kebutuhan sehari-hari"],
+            correct: 3,
+            explanation: "Kejahatan konvensional berkisar pada persoalan kebutuhan sehari-hari."
+        }, {
+            id: 77,
+            question: "Penyebab munculnya masalah sosial atau disfungsi sosial dalam bidang kepariwisataan di era globalisasi adalah ....",
+            options: ["A. kurangnya kapasitas untuk memecahkan masalah sosial kepariwisataan yang terjadi di masyarakat", "B. imigrasi dan bertambahnya jumlah penduduk", "C. pengrusakan alam akibat sampah dari aktivitas wisatawan", "D. hubungan bergeser ke arah komersial"],
+            correct: 3,
+            explanation: "Pergeseran hubungan ke arah komersial menyebabkan masalah sosial di era globalisasi."
+        }, {
+            id: 78,
+            question: "Koherensi normatif merupakan keadaan yang dapat memunculkan budaya kepercayaan. Kondisi ini dapat terjadi karena ....",
+            options: ["A. kehidupan sosial yang penuh dengan kekacauan dan tidak teratur", "B. hilangnya rasa keamanan dan ketidakpastian dalam masyarakat", "C. kehidupan sosial bersifat aman dan tertib berdasarkan peran dan fungsi", "D. skenario tidak teratur dalam pembagian fungsi dan peran yang dilakukan"],
+            correct: 2,
+            explanation: "Koherensi normatif tercipta dari kehidupan sosial yang aman dan tertib."
+        }, {
+            id: 79,
+            question: "Perspektif fungsionalisme dalam sosiologi pariwisata memusatkan perhatian pada ....",
+            options: ["A. individu dan kelompok yang aktif dan kreatif dalam kehidupan sehari-hari", "B. urutan perkembangan dalam suatu masyarakat", "C. keteraturan sosial dan kestabilan dalam masyarakat", "D. interaksi yang melibatkan simbol-simbol"],
+            correct: 2,
+            explanation: "Fungsionalisme berfokus pada keteraturan dan kestabilan sosial."
+        }, {
+            id: 80,
+            question: "Aspek yang paling berpengaruh terhadap keputusan wisatawan dalam memilih destinasi wisata adalah ....",
+            options: ["A. perilaku wisatawan", "B. daya tarik wisata", "C. motivasi wisata", "D. interaksi sosial"],
+            correct: 1,
+            explanation: "Daya tarik wisata adalah aspek paling berpengaruh dalam pemilihan destinasi."
+        }, {
+            id: 81,
+            question: "Prinsip dari kebijakan pariwisata adalah upaya menjamin negara maupun daerah mendapatkan manfaat yang sebesar-besarnya dari pemasukan sosial dan ekonomi yang diberikan pariwisata. Contoh yang paling sesuai adalah ....",
+            options: ["A. pemerintah memberikan kebebasan secara luas untuk mengunjungi Taman Nasional Komodo", "B. pemerintah mendorong pengembangan desa wisata dengan mengembangkan potensi yang dimiliki", "C. membuka lahan kawasan hutan lindung untuk dijadikan penginapan sebagai fasilitas bagi wisatawan", "D. membuat tarif dengan harga yang tinggi bagi wisatawan untuk mendapatkan keuntungan yang besar"],
+            correct: 1,
+            explanation: "Pengembangan desa wisata dengan potensi lokal sesuai dengan prinsip kebijakan pariwisata."
+        }, {
+            id: 82,
+            question: "Pendekatan sosiologi tentang pariwisata dapat dilihat berdasarkan konseptual dari Cohen (1991), bahwa pariwisata dipandang sebagai perilaku perjalanan wisatawan dengan berbagai karakteristiknya. Hal tersebut merupakan pemahaman dari konsep ....",
+            options: ["A. tourism as a commercialised hospitality", "B. tourism as a democratised travel", "C. tourism as modern leisure activity", "D. tourism as a modern variety of a traditional pilgrimage"],
+            correct: 2,
+            explanation: "Cohen memandang pariwisata sebagai aktivitas liburan modern (modern leisure activity)."
+        }, {
+            id: 83,
+            question: "Pengembangan pariwisata memengaruhi bidang pokok yang penting dalam kehidupan masyarakat. Berikut yang relevan dengan bidang budaya adalah ....",
+            options: ["A. pariwisata dapat meningkatkan pendapatan daerah melalui devisa dan menciptakan lapangan kerja baru", "B. interaksi antara wisatawan dan penduduk lokal dapat meningkatkan pemahaman dan toleransi antarbudaya", "C. pariwisata dapat membantu melestarikan dan mempromosikan tradisi lokal melalui festival, kerajinan tangan, dan pertunjukan seni", "D. pengembangan pariwisata yang berkelanjutan dapat mendukung konservasi lingkungan dan keanekaragaman hayati"],
+            correct: 2,
+            explanation: "Pelestarian tradisi lokal melalui festival dan pertunjukan seni adalah dampak budaya."
+        }, {
+            id: 84,
+            question: "Manusia dapat mengenali gejala bencana, tetapi kemampuannya selalu memiliki kelemahan sehingga kemungkinan bencana pasti terjadi meski ilmu dan teknologinya sudah tinggi. Hal ini berhubungan dengan ....",
+            options: ["A. kondisi perubahan (change)", "B. kondisi alam memiliki banyak ketidakpastian", "C. keragaman masyarakat wisata yang semakin kompleks", "D. kondisi alam memiliki banyak kepastian"],
+            correct: 1,
+            explanation: "Ketidakpastian alam menyebabkan bencana tetap mungkin terjadi."
+        }, {
+            id: 85,
+            question: "Ruang lingkup sosiologi pariwisata terbagi dalam beberapa kelompok, di antaranya yaitu kajian pengembangan jasa wisata. Kegiatan yang termasuk dalam kajian ini adalah ....",
+            options: ["A. evaluasi perkembangan pariwisata", "B. peningkatan manfaat sosial ekonomi wilayah wisata", "C. penyediaan fasilitas akomodasi di wilayah wisata", "D. pengorganisasian dan pengelolaan paket perjalanan wisata"],
+            correct: 1,
+            explanation: "Peningkatan manfaat sosial ekonomi wilayah wisata termasuk kajian pengembangan jasa wisata."
+        }, {
+            id: 86,
+            question: "Menurut Comte, kajian tentang masyarakat yang menjelaskan struktur sosial masyarakat berupa kelompok, lembaga sosial, lapisan, dan kekuasaan termasuk pada kategori ....",
+            options: ["A. social statics", "B. social dynamics", "C. statistik sosial", "D. dinamika sosial"],
+            correct: 0,
+            explanation: "Social statics adalah kajian tentang struktur sosial masyarakat."
+        }, {
+            id: 87,
+            question: "Istilah wisata halal baru dikenal sejak tahun 2015 ketika sebuah event World Halal Tourism Summit (WHTS) di Abu Dhabi. Dengan konsep pelayanan wisatawan yang merujuk pada aturan-aturan Islam dan berorientasi untuk ....",
+            options: ["A. menerapkan pendidikan konservasi lingkungan", "B. mendorong partisipasi masyarakat dalam perencanaan", "C. menjadikan perkotaan yang inklusif, aman, dan kuat", "D. menjaga amanah, keamanan, dan kenyamanan"],
+            correct: 3,
+            explanation: "Wisata halal berorientasi menjaga amanah, keamanan, dan kenyamanan."
+        }, {
+            id: 88,
+            question: "Pendekatan kuantitatif melakukan uji hipotesis dengan statistik inferensial yang bersifat ....",
+            options: ["A. eksplanasi", "B. interpretatif", "C. naturalistik", "D. eksploratif"],
+            correct: 0,
+            explanation: "Pendekatan kuantitatif bersifat eksplanasi melalui uji hipotesis."
+        }, {
+            id: 89,
+            question: "Sosiologi pariwisata memberikan informasi kepada masyarakat mengenai daya tarik yang menjadi kekhasan dari wilayah wisata sebagai objek material wisata. Kajian tersebut masuk pada bidang jasa ....",
+            options: ["A. akomodasi (accommodation service)", "B. transportasi (passenger transport service)", "C. penyediaan makanan dan minuman (food and beverage serving service)", "D. pagelaran budaya (cultural service)"],
+            correct: 3,
+            explanation: "Daya tarik budaya termasuk dalam jasa pagelaran budaya."
+        }, {
+            id: 90,
+            question: "Beberapa pihak yang terlibat dalam partisipasi vertikal dalam pembangunan pariwisata yaitu berbagai pihak di tingkat ....",
+            options: ["A. yang sama, seperti masyarakat lokal, kelompok komunitas, dan pelaku usaha", "B. lokal hingga nasional, termasuk masyarakat, pemerintah, dan sektor swasta", "C. yang sama, seperti masyarakat lokal, kelompok komunitas, pemerintah, dan pelaku usaha", "D. lokal hingga nasional, termasuk masyarakat, pemerintah, kelompok komunitas, dan sektor swasta"],
+            correct: 3,
+            explanation: "Partisipasi vertikal melibatkan pihak dari tingkat lokal hingga nasional."
+        }, {
+            id: 91,
+            question: "Jenis motif wisata yang berfokus pada kegiatan untuk memulihkan kesegaran jasmani dan rohani adalah ....",
+            options: ["A. motif kebudayaan", "B. motif rekreasi", "C. wisata olahraga", "D. wisata sosial"],
+            correct: 1,
+            explanation: "Motif rekreasi berfokus pada pemulihan kesegaran jasmani dan rohani."
+        }, {
+            id: 92,
+            question: "Wisatawan yang bepergian ke daerah tujuan wisata dengan tujuan berdagang atau urusan profesi termasuk pada jenis wisatawan ....",
+            options: ["A. holiday tourist", "B. business tourist", "C. group tourist", "D. individual tourist"],
+            correct: 1,
+            explanation: "Business tourist adalah wisatawan dengan tujuan berdagang atau urusan profesi."
+        }, {
+            id: 93,
+            question: "Perkembangan struktur sosial ekonomi masyarakat dapat dilihat berdasarkan ....",
+            options: ["A. pola masyarakat feodal-agraris ke industri-demokratis", "B. stratifikasi yang dibagikan kepada masyarakat secara merata", "C. pola masyarakat agraris ke pola masyarakat industrial", "D. perkembangan paham atau falsafah tentang manusia dan masyarakat"],
+            correct: 2,
+            explanation: "Struktur sosial ekonomi berkembang dari agraris ke industrial."
+        }, {
+            id: 94,
+            question: "Cara tidak langsung yang bisa dilakukan oleh pelaku pariwisata dalam upaya pengembangan objek wisata budaya yaitu ....",
+            options: ["A. penyebaran barang cetakan seperti brosur", "B. mengadakan pameran budaya", "C. promosi melalui media sosial", "D. menyajikan atraksi kebudayaan melalui festival adat, tarian tradisional, atau sendratari"],
+            correct: 0,
+            explanation: "Penyebaran brosur adalah cara tidak langsung pengembangan objek wisata budaya."
+        }, {
+            id: 95,
+            question: "Penggolongan industri pariwisata dapat dibedakan menjadi beberapa kategori. Pernyataan yang paling tepat mengenai definisi dan penggolongan industri pariwisata adalah ....",
+            options: ["A. industri pariwisata hanya mencakup sektor transportasi dan akomodasi", "B. industri pariwisata mencakup semua kegiatan yang berhubungan dengan penyediaan layanan dan produk untuk wisatawan", "C. industri pariwisata tidak memiliki penggolongan yang jelas dan hanya berfokus pada keuntungan ekonomi", "D. industri pariwisata hanya berfokus pada aspek budaya dan tidak melibatkan aspek ekonomi"],
+            correct: 1,
+            explanation: "Industri pariwisata mencakup semua kegiatan penyediaan layanan dan produk untuk wisatawan."
+        }, {
+            id: 96,
+            question: "Metode kualitatif untuk riset tentang interaksi sosial dalam kegiatan pariwisata yang terjadi di suatu tempat dapat dilakukan dengan cara ....",
+            options: ["A. penelitian eksplanasi untuk menguji hipotesis", "B. menentukan populasi dan sampel penelitian", "C. menentukan variabel penelitian yang akan dilakukan", "D. menggunakan pendekatan interpretatif dan naturalistik"],
+            correct: 3,
+            explanation: "Metode kualitatif menggunakan pendekatan interpretatif dan naturalistik."
+        }, {
+            id: 97,
+            question: "Sikap masyarakat dalam menerima wisatawan secara terbuka menunjukkan ketidaksenangan dan melihat wisatawan sebagai sumber masalah termasuk pada tahapan ....",
+            options: ["A. euphoria", "B. apathy", "C. annoyance", "D. antagonism"],
+            correct: 2,
+            explanation: "Annoyance adalah tahap ketidaksenangan dan melihat wisatawan sebagai sumber masalah."
+        }, {
+            id: 98,
+            question: "Kementerian Pariwisata Malaysia meluncurkan program yang disebut 'Malaysia Menyambut Dunia'. Program ini ditujukan untuk ....",
+            options: ["A. persiapan untuk meningkatkan keramahan Malaysia", "B. membedakan antara wisatawan lokal dengan internasional", "C. mengutamakan wisatawan internasional yang datang ke Malaysia", "D. fasilitas layanan pariwisata gratis ke seluruh negeri Malaysia"],
+            correct: 0,
+            explanation: "Program 'Malaysia Menyambut Dunia' bertujuan meningkatkan keramahan Malaysia."
+        }, {
+            id: 99,
+            question: "Dukungan pemerintah daerah berupa aturan untuk melestarikan budaya serta dibukanya tempat wisata dapat meningkatkan penghasilan masyarakat sekitar. Hal ini dapat dianalisis dengan teori ....",
+            options: ["A. struktural fungsional", "B. konflik", "C. sistem", "D. sosiologi makro"],
+            correct: 0,
+            explanation: "Teori struktural fungsional menganalisis bagaimana kebijakan meningkatkan penghasilan."
+        }, {
+            id: 100,
+            question: "Pelayanan publik yang profesional cepat menyesuaikan terhadap apa yang menjadi tuntutan, keinginan, dan aspirasi masyarakat yang dilayani serta senantiasa mengalami perkembangan. Hal tersebut merupakan ciri pelayanan publik yang ....",
+            options: ["A. efektif", "B. efisien", "C. responsif", "D. adaptif"],
+            correct: 3,
+            explanation: "Adaptif adalah kemampuan menyesuaikan dengan tuntutan dan aspirasi masyarakat."
+        }, {
+            id: 101,
+            question: "Pendekatan yang digunakan dalam mengkaji konsep kepercayaan di masyarakat di antaranya menyatakan bahwa kepercayaan dipandang sebagai sebuah atribut kolektif. Jenis pendekatan ini melihat kepercayaan dikembangkan pada ....",
+            options: ["A. individu", "B. institusi masyarakat", "C. kelompok mikro", "D. personal"],
+            correct: 1,
+            explanation: "Atribut kolektif berarti kepercayaan dikembangkan pada institusi masyarakat."
+        }, {
+            id: 102,
+            question: "Salah satu faktor yang memengaruhi proses terbentuknya interaksi sosial adalah identifikasi. Pernyataan berikut yang merupakan definisi identifikasi adalah ....",
+            options: ["A. pandangan, sikap, atau pendapat yang diberikan oleh seseorang yang diterima oleh pihak lainnya sebagai stimulus dari individu kepada individu lain", "B. kecenderungan atau keinginan dalam hati seseorang untuk menjadi sama dengan pihak lain", "C. ketertarikan seseorang kepada pihak lain sehingga seolah-olah berada di dalam keadaan orang lain dan mampu merasakan emosional tertentu", "D. suatu proses kognisi untuk melakukan tindakan yang dilakukan oleh seseorang dengan melibatkan pancaindra sebagai penerima stimulus"],
+            correct: 1,
+            explanation: "Identifikasi adalah keinginan untuk menjadi sama dengan pihak lain."
+        }, {
+            id: 103,
+            question: "Contoh nyata dari interaksi politik dalam aktivitas pariwisata adalah ....",
+            options: ["A. jual beli suvenir atau oleh-oleh di tempat wisata", "B. pergelaran atraksi Tari Kecak di Pulau Bali", "C. konflik antara turis asing dan penduduk lokal", "D. dibatalkannya Piala Dunia U-20 di Indonesia"],
+            correct: 3,
+            explanation: "Pembatalan Piala Dunia U-20 adalah contoh interaksi politik dalam pariwisata."
+        }, {
+            id: 104,
+            question: "Menjaga cagar budaya dan memelihara lingkungan dengan cara mengelola, memanfaatkan, serta berpegang pada asas pencagaran merupakan faktor yang berhubungan dengan kepariwisataan, yaitu faktor ....",
+            options: ["A. undang-undang yang berhubungan dengan sosial", "B. pendidikan dan perasaan ingin tahu", "C. urbanisasi", "D. nilai sosial tata alam"],
+            correct: 3,
+            explanation: "Nilai sosial tata alam berkaitan dengan pelestarian cagar budaya dan lingkungan."
+        }, {
+            id: 105,
+            question: "Menurut Henslin, terdapat dua tipe teori evolusi mengenai cara masyarakat berubah, yakni teori unilinier dan teori multilinier. Yang merupakan poin dari teori unilinier adalah ....",
+            options: ["A. tidak semua masyarakat mengikuti jalur evolusi yang serupa", "B. masyarakat bisa memulai evolusi dari urutan yang berbeda", "C. semua masyarakat mengikuti jalur evolusi yang sama", "D. masyarakat tidak harus menjadikan suatu hal sebagai role model evolusi"],
+            correct: 2,
+            explanation: "Teori unilinier menyatakan semua masyarakat mengikuti jalur evolusi yang sama."
+        }, {
+            id: 106,
+            question: "Pernyataan kesanggupan dan kewajiban penyelenggara untuk melaksanakan pelayanan sesuai dengan standar pelayanan merupakan unsur yang dijadikan dasar pengukuran Indeks Kepuasan Masyarakat (IKM), yaitu unsur ....",
+            options: ["A. waktu pelayanan", "B. produk spesifikasi jenis pelayanan", "C. kompetensi pelaksana", "D. maklumat pelayanan"],
+            correct: 3,
+            explanation: "Maklumat pelayanan adalah pernyataan kesanggupan penyelenggara sesuai standar."
+        }, {
+            id: 107,
+            question: "Komponen pembentuk sistem kepariwisataan di antaranya yaitu travel (perjalanan). Hal ini berhubungan dengan ....",
+            options: ["A. faktor-faktor yang memengaruhi pasar dengan penekanan perilaku pasar dalam pengambilan keputusan", "B. strategi pengelolaan pariwisata, perencanaan, promosi, dan distribution barang serta jasa kepada wisatawan", "C. pergerakan wisatawan, moda transportasi, dan segmen pasar", "D. proses dan prosedur yang dilakukan oleh destinasi pariwisata"],
+            correct: 2,
+            explanation: "Travel berhubungan dengan pergerakan wisatawan, moda transportasi, dan segmen pasar."
+        }, {
+            id: 108,
+            question: "Terjadinya perubahan dalam masyarakat berhubungan dengan angka kelahiran, kematian, dan migrasi yang terjadi dari satu wilayah ke wilayah lainnya. Kondisi tersebut merupakan penyebab terjadinya perubahan aspek ....",
+            options: ["A. pertentangan atau konflik", "B. penemuan baru atau inovasi", "C. revolusi", "D. kependudukan"],
+            correct: 3,
+            explanation: "Perubahan angka kelahiran, kematian, dan migrasi adalah aspek kependudukan."
+        }, {
+            id: 109,
+            question: "Sistem kepariwisataan terdiri dari tiga komponen yaitu permintaan, ketersediaan, dan perantara yang dipengaruhi oleh beberapa faktor eksternal. Ketersediaan oleh-oleh berupa camilan ringan atau kerajinan tangan lokal menunjukkan faktor eksternal ....",
+            options: ["A. masyarakat kewirausahaan", "B. kebijakan pemerintah", "C. keadaan keuangan", "D. kondisi alam dan budaya"],
+            correct: 0,
+            explanation: "Ketersediaan oleh-oleh lokal mencerminkan masyarakat kewirausahaan."
+        }, {
+            id: 110,
+            question: "Keadaan geografis wilayah Indonesia yang terdiri dari ribuan pulau dan pluralitas suku bangsa merupakan contoh dari karakteristik masyarakat majemuk yaitu ....",
+            options: ["A. segmentasi kelompok yang memiliki subkebudayaan yang berbeda", "B. struktur sosial yang terbagi ke dalam lembaga yang bersifat nonkomplementer", "C. kurang berkembangnya konsensus antaranggota terhadap nilai-nilai dasar", "D. terjadinya dominasi politik oleh kelompok satu dengan kelompok lainnya"],
+            correct: 0,
+            explanation: "Ribuan pulau dan pluralitas suku bangsa menunjukkan segmentasi kelompok dengan subkebudayaan berbeda."
+        }, {
+            id: 111,
+            question: "Diferensiasi sosial dalam layanan pariwisata adalah ....",
+            options: ["A. proses di mana semua wisatawan mendapatkan layanan yang sama", "B. penggunaan satu jenis transportasi untuk semua wisatawan", "C. pembagian layanan berdasarkan status sosial dan ekonomi wisatawan", "D. penyediaan layanan yang hanya ditujukan untuk wisatawan lokal"],
+            correct: 2,
+            explanation: "Diferensiasi sosial adalah pembagian layanan berdasarkan status sosial dan ekonomi."
+        }, {
+            id: 112,
+            question: "Karakteristik fakta sosial dalam konteks sistem sosial dan institusi pariwisata mencakup beberapa aspek penting yang memengaruhi interaksi dan perilaku individu dalam masyarakat. Karakteristik tersebut bersifat ....",
+            options: ["A. eksternal terhadap individu", "B. memaksa (coercive)", "C. umum (universal)", "D. individual dan subjektif"],
+            correct: 0,
+            explanation: "Fakta sosial bersifat eksternal terhadap individu."
+        }, {
+            id: 113,
+            question: "Air bersih menjadi kebutuhan utama dalam kegiatan kepariwisataan untuk kebutuhan kamar mandi dan toilet yang disiapkan untuk wisatawan. Namun hal tersebut kadang menimbulkan konflik sebagai dampak dari pembangunan sektor wisata, di antaranya yaitu ....",
+            options: ["A. pencemaran polusi udara dan pembakaran lahan sebagai dampak pengembangan industri pariwisata", "B. dibangunnya rumah-rumah kaca di kawasan pariwisata sebagai representasi bangunan modern untuk wisatawan", "C. pengalihan sumber daya air masyarakat lokal dan pertanian setempat untuk memenuhi fasilitas akomodasi wisatawan", "D. terjadinya degradasi kawasan pesisir karena wisatawan berjalan di kawasan terumbu karang dalam waktu cepat"],
+            correct: 2,
+            explanation: "Pengalihan sumber daya air untuk akomodasi wisatawan menimbulkan konflik."
+        }, {
+            id: 114,
+            question: "Keunggulan digital marketing dalam sektor pariwisata adalah ....",
+            options: ["A. keterbatasan akses sumber daya", "B. meredupnya eksistensi beberapa brand tertentu yang semakin tergerus", "C. ketergantungan dengan teknologi digital", "D. tanpa batasan ruang dan waktu"],
+            correct: 3,
+            explanation: "Digital marketing unggul karena tanpa batasan ruang dan waktu."
+        }, {
+            id: 115,
+            question: "Kesulitan yang sering ditemui dalam penawaran atau promosi produk atau destinasi wisata di Indonesia salah satunya adalah adanya ketidaksinkronan antara asas dasar kepariwisataan yang meliputi ....",
+            options: ["A. akomodasi tempat penginapan yang kurang memadai", "B. kebijakan pemerintah yang bertolak belakang dengan kepentingan masyarakat pelaku wisata sehingga pembangunan suatu destinasi wisata tidak diperhitungkan dengan matang mengenai hal-hal pokok yang seharusnya dibangun terlebih dahulu", "C. ketersediaan fasilitas sudah memadai namun patokan harga tidak masuk akal", "D. atraksi yang ditampilkan tidak mengalami perkembangan sehingga terkesan monoton"],
+            correct: 1,
+            explanation: "Ketidaksinkronan kebijakan pemerintah dengan kepentingan pelaku wisata menjadi kesulitan."
+        }, {
+            id: 116,
+            question: "Struktur dalam kegiatan kepariwisataan terdiri dari dua komponen utama yaitu ....",
+            options: ["A. hanya wisatawan dan pemandu wisata", "B. hanya pemerintah dan masyarakat lokal", "C. hanya hotel dan restoran", "D. struktur utama dan struktur penunjang"],
+            correct: 3,
+            explanation: "Struktur pariwisata terdiri dari struktur utama dan penunjang."
+        }, {
+            id: 117,
+            question: "Masyarakat yang memegang teguh adat istiadat yang diwariskan generasi sebelumnya cenderung menolak segala hal baru yang masuk dalam lingkungan masyarakat. Kondisi ini termasuk kategori penghambat perubahan sosial budaya berdasarkan faktor ....",
+            options: ["A. sikap masyarakat yang tradisional", "B. perasaan takut terjadinya kegoyahan integrasi sosial", "C. prasangka buruk terhadap hal-hal baru", "D. toleransi terhadap perbuatan menyimpang"],
+            correct: 0,
+            explanation: "Sikap tradisional menolak hal baru merupakan penghambat perubahan sosial budaya."
+        }, {
+            id: 118,
+            question: "Kehadiran wisatawan pada perkembangan lebih lanjut dapat menimbulkan penolakan dari masyarakat lokal karena ....",
+            options: ["A. peningkatan pendapatan daerah melalui pajak akomodasi dan pengeluaran wisatawan", "B. kerusakan lingkungan dan pencemaran udara akibat transportasi yang digunakan wisatawan", "C. pembangunan infrastruktur sebagai fasilitas yang disediakan untuk wisatawan", "D. mendorong masyarakat lokal untuk melestarikan budaya sebagai daya tarik wisatawan"],
+            correct: 1,
+            explanation: "Kerusakan lingkungan dan pencemaran udara menyebabkan penolakan masyarakat lokal."
+        }, {
+            id: 119,
+            question: "Perubahan tatanan sistem ekonomi dunia mempolarisasi antara dua kutub yakni negara pusat dan negara pinggiran dengan membentuk hubungan patron-client, yaitu ....",
+            options: ["A. seimbang antara patron dan client", "B. tidak setara karena patron lebih tinggi dari client", "C. tidak setara karena client lebih tinggi dari patron", "D. saling menguntungkan antara patron dan client"],
+            correct: 1,
+            explanation: "Hubungan patron-client tidak setara karena patron lebih tinggi dari client."
+        }, {
+            id: 120,
+            question: "Nilai sosial yang diajarkan dari nenek moyang untuk memelihara lingkungan seperti pepatah 'kalau makan buah jangan melupakan bijinya ditanam kembali' memiliki makna ....",
+            options: ["A. rajin memakan buah-buahan akan menjadikan seseorang mempunyai kebiasaan berkebun", "B. pengusaha buah diawali dengan kerajinan mereka menanam biji dari buah yang telah dimakannya", "C. biji yang tumbuh berkembang kembali akan menjadi warisan berharga bagi kehidupan di masa depan", "D. buah-buahan harus ditanam dari bijinya supaya memiliki akar yang kuat dan tidak mudah patah"],
+            correct: 2,
+            explanation: "Pepatah tersebut bermakna biji yang tumbuh menjadi warisan berharga bagi masa depan."
+        }, {
+            id: 121,
+            question: "Berbagai bentuk kejahatan dalam masyarakat terbagi dalam kejahatan konvensional dan kejahatan modern. Berikut yang termasuk kejahatan modern adalah ....",
+            options: ["A. perampokan yang dilakukan oleh pelaku karena kesulitan ekonomi yang dialaminya", "B. terjadinya pengambilan uang nasabah dengan modus aplikasi undangan di media sosial", "C. tawuran antarwarga karena persoalan kekalahan dalam pertandingan sepak bola antarkampung", "D. pengrusakan warung sembako yang menjual barang dagangan dengan mengurangi timbangan"],
+            correct: 1,
+            explanation: "Kejahatan modern menggunakan modus aplikasi dan media sosial."
+        }, {
+            id: 122,
+            question: "Globalisasi merupakan keterkaitan dan ketergantungan masyarakat dalam lingkup global. Kondisi tersebut dapat dilihat dari fenomena pariwisata yaitu ....",
+            options: ["A. tempat pariwisata akan sepi apabila tidak menghadirkan cendera mata dan objek wisata luar negeri", "B. globalisasi pariwisata terjadi dengan banyaknya masyarakat yang melakukan perjalanan wisata ke negara lain", "C. pariwisata lokal harus menyediakan fasilitas pariwisata luar negeri sehingga mencerminkan globalisasi", "D. pariwisata global merupakan aspek perkembangan kebudayaan Barat yang harus ditiru oleh semua negara"],
+            correct: 1,
+            explanation: "Globalisasi pariwisata terlihat dari banyaknya masyarakat yang berwisata ke luar negeri."
+        }, {
+            id: 123,
+            question: "Keadaan makro-sosial yang berkontribusi terhadap munculnya budaya kepercayaan di masyarakat dapat dianalisis melalui beberapa indikator. Pernyataan berikut yang merupakan salah satu keadaan makro-sosial dalam mendukung terbentuknya budaya kepercayaan adalah ....",
+            options: ["A. stabilitas tatanan sosial yang memberikan rasa aman dan tertib dalam kehidupan masyarakat", "B. keakraban antarindividu yang tidak memengaruhi norma-norma sosial yang ada", "C. transparansi dari organisasi sosial yang cenderung menimbulkan keraguan di kalangan masyarakat", "D. kesewenang-wenangan dan ketidakbertanggungjawaban yang mengganggu hubungan sosial"],
+            correct: 0,
+            explanation: "Stabilitas tatanan sosial mendukung terbentuknya budaya kepercayaan."
+        }, {
+            id: 124,
+            question: "Perspektif yang menekankan pada interaksi sosial dalam pariwisata dan bagaimana individu berperilaku dalam konteks sosial adalah ....",
+            options: ["A. fungsionalisme", "B. interaksionisme", "C. evolusionisme", "D. strukturalisme"],
+            correct: 1,
+            explanation: "Interaksionisme menekankan interaksi sosial dan perilaku individu."
+        }, {
+            id: 125,
+            question: "Motivasi wisatawan yang berhubungan dengan perasaan memiliki kelebihan dibandingkan yang lain dengan tujuan untuk menaikkan status sosial termasuk pada klasifikasi motif ....",
+            options: ["A. fisik", "B. budaya", "C. interpersonal", "D. prestise"],
+            correct: 3,
+            explanation: "Motif prestise bertujuan menaikkan status sosial."
+        }, {
+            id: 126,
+            question: "Dalam mengembangkan pembangunan suatu objek wisata sering kali ditemui adanya hambatan. Hambatan sosial yang sering dijumpai pada proses pembangunan objek wisata dapat berupa ....",
+            options: ["A. sulitnya mencari investor untuk menyuntik dana pada pembangunan objek wisata", "B. konflik dengan masyarakat lokal yang menolak adanya pengembangan pariwisata karena belum terbuka untuk menerima suatu perubahan", "C. topografi wilayah yang tidak strategis sehingga sulit diakses dan menghambat proses pengembangan", "D. tata kelola ruang yang belum terstruktur"],
+            correct: 1,
+            explanation: "Konflik dengan masyarakat lokal yang menolak perubahan adalah hambatan sosial."
+        }, {
+            id: 127,
+            question: "Pendekatan sosiologi tentang pariwisata dapat dilihat berdasarkan konseptual dari Cohen (1991), bahwa pariwisata dipandang sebagai perilaku perjalanan wisatawan dengan berbagai karakteristiknya. Hal tersebut merupakan pemahaman dari konsep ....",
+            options: ["A. tourism as a commercialised hospitality", "B. tourism as a democratised travel", "C. tourism as modern leisure activity", "D. tourism as a modern variety of a traditional pilgrimage"],
+            correct: 2,
+            explanation: "Cohen memandang pariwisata sebagai aktivitas liburan modern (modern leisure activity)."
+        }, {
+            id: 128,
+            question: "Gaya hidup masyarakat di daerah objek wisata cenderung mengalami perubahan seiring berjalannya waktu dengan mobilitas wisatawan asing yang keluar masuk ke destinasi wisata tersebut. Perubahan gaya hidup yang dipengaruhi oleh bidang sosial adalah ....",
+            options: ["A. meningkatnya tingkat konsumsi masyarakat lokal di daerah sekitar wisata", "B. peralihan dari wisata yang mengedepankan hospitalitas menjadi materialitas", "C. mengenakan pakaian terbuka bukan lagi sebuah hal yang dianggap tabu", "D. komunikasi secara langsung beralih menjadi komunikasi melalui media"],
+            correct: 2,
+            explanation: "Perubahan gaya hidup sosial terlihat dari penerimaan pakaian terbuka."
+        }, {
+            id: 129,
+            question: "Menganalisis kondisi yang menjadi kebutuhan dan tuntutan dalam upaya melakukan pembangunan yaitu kondisi masyarakat dunia yang semakin banyak keinginan dan kebutuhan beserta berbagai dampak yang ditimbulkannya. Kondisi ini termasuk pada ....",
+            options: ["A. kondisi perubahan (change)", "B. kondisi alam memiliki banyak ketidakpastian", "C. keragaman masyarakat wisata yang semakin kompleks", "D. kondisi alam memiliki banyak kepastian"],
+            correct: 2,
+            explanation: "Keragaman keinginan dan kebutuhan masyarakat mencerminkan kompleksitas masyarakat wisata."
+        }, {
+            id: 130,
+            question: "Ruang lingkup sosiologi pariwisata mencakup kajian yang berfokus pada pengembangan jasa wisata, organisasi perjalanan, dan kebijakan pembangunan pariwisata. Kajian yang menekankan pada pengelolaan dan pemaketan perjalanan wisata adalah kajian ....",
+            options: ["A. organisasi perjalanan", "B. kebijakan pembangunan pariwisata", "C. pengembangan jasa wisata", "D. interaksi sosial"],
+            correct: 0,
+            explanation: "Organisasi perjalanan mencakup pengelolaan dan pemaketan perjalanan wisata."
+        }, {
+            id: 131,
+            question: "Berikut yang paling tepat dalam menggambarkan definisi pariwisata adalah ....",
+            options: ["A. kegiatan yang hanya melibatkan perjalanan ke luar negeri berkaitan dengan perjalanan dan kunjungan ke tempat-tempat menarik", "B. aktivitas yang berkaitan dengan perjalanan dan kunjungan ke tempat-tempat menarik untuk tujuan rekreasi, bisnis, atau tujuan lainnya", "C. proses pengelolaan sumber daya alam untuk kepentingan ekonomi", "D. kegiatan yang hanya dilakukan oleh wisatawan lokal"],
+            correct: 1,
+            explanation: "Pariwisata adalah aktivitas perjalanan ke tempat menarik untuk rekreasi, bisnis, atau tujuan lain."
+        }, {
+            id: 132,
+            question: "Prinsip penting yang perlu diperhatikan dalam model pembangunan ekowisata adalah ....",
+            options: ["A. memberikan kesempatan kepada berbagai pihak, sektor, dan aktivitas lain untuk berkembang secara simultan", "B. menghidupkan bentuk kemitraan secara luas dan memiliki manfaat bagi pembangunan secara berkelanjutan", "C. industri pariwisata yang ditujukan untuk wisatawan muslim dengan merujuk pada aturan-aturan Islam", "D. pendapatan yang diterima dari hasil kunjungan para wisatawan dialokasikan langsung untuk kawasan"],
+            correct: 1,
+            explanation: "Ekowisata menekankan kemitraan luas dan pembangunan berkelanjutan."
+        }, {
+            id: 133,
+            question: "Langkah utama pada tahap pengolahan data kuantitatif dalam penelitian sosiologi adalah ....",
+            options: ["A. deskripsi dan menarik kesimpulan", "B. membuat tabel dan menghitung data menggunakan statistik", "C. merumuskan masalah penelitian", "D. menjelaskan latar belakang penelitian"],
+            correct: 1,
+            explanation: "Pengolahan data kuantitatif melibatkan pembuatan tabel dan perhitungan statistik."
+        }, {
+            id: 134,
+            question: "Objek formal sosiologi pariwisata adalah cara atau metode yang dipakai dalam mengkaji masalah-masalah pada objek material pariwisata yang mempunyai beberapa pendekatan, di antaranya yaitu ....",
+            options: ["A. rekreasi dan hiburan", "B. keuangan pariwisata", "C. kelembagaan", "D. transportasi pariwisata"],
+            correct: 2,
+            explanation: "Pendekatan kelembagaan adalah salah satu objek formal sosiologi pariwisata."
+        }, {
+            id: 135,
+            question: "Partisipasi masyarakat dalam pembangunan pariwisata dapat bersifat horizontal. Partisipasi tersebut dapat dilakukan dengan cara ....",
+            options: ["A. pemerintah daerah bekerja sama dengan masyarakat lokal untuk mengembangkan objek wisata", "B. kelompok masyarakat dan organisasi lingkungan bekerja sama untuk menjaga kelestarian lingkungan di sekitar destinasi wisata", "C. pemerintah menggandeng sektor swasta untuk investasi dalam infrastruktur pariwisata", "D. pemerintah pusat dan daerah menyediakan program pelatihan untuk masyarakat lokal agar mereka dapat berpartisipasi aktif dalam industri pariwisata"],
+            correct: 1,
+            explanation: "Partisipasi horizontal melibatkan kerjasama antar kelompok masyarakat dan organisasi."
+        }];
+
+        // ============================================================
+        //  2.  KONFIGURASI & STATE
+        // ============================================================
+        const TOTAL = MASTER_QUESTIONS.length;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let answers = {};
+        let results = {};
+        let mode = 'all';
+        let selectedCount = 10;
+        let rangeStart = 1;
+        let rangeEnd = TOTAL;
+        let pickedSet = new Set();
+        let darkMode = localStorage.getItem('darkMode') === 'true';
+        let examMode = false;
+
+        // ============================================================
+        //  3.  DOM REFS
+        // ============================================================
+        const $ = id => document.getElementById(id);
+        const setupPanel = $('setupPanel');
+        const questionPanel = $('questionPanel');
+        const resultPanel = $('resultPanel');
+        const reviewPanel = $('reviewPanel');
+        const totalSoalDisplay = $('totalSoalDisplay');
+        const progressText = $('progressText');
+        const correctCount = $('correctCount');
+        const wrongCount = $('wrongCount');
+        const scorePercent = $('scorePercent');
+        const progressFill = $('progressFill');
+        const qNumDisplay = $('qNumDisplay');
+        const qIndexDisplay = $('qIndexDisplay');
+        const questionText = $('questionText');
+        const optionsContainer = $('optionsContainer');
+        const feedback = $('feedback');
+        const feedbackAnswer = $('feedbackAnswer');
+        const feedbackExplanation = $('feedbackExplanation');
+        const nextQuestionBtn = $('nextQuestionBtn');
+        const prevBtn = $('prevBtn');
+        const nextBtn = $('nextBtn');
+        const questionNav = $('questionNav');
+        const startBtn = $('startBtn');
+        const resetBtn = $('resetBtn');
+        const themeToggle = $('themeToggle');
+        const modeOptions = $('modeOptions');
+        const reviewList = $('reviewList');
+        const closeReviewBtn = $('closeReviewBtn');
+        const reviewToggleBtn = $('reviewToggleBtn');
+        const finalScore = $('finalScore');
+        const finalCorrect = $('finalCorrect');
+        const finalWrong = $('finalWrong');
+        const retryWrongBtn = $('retryWrongBtn');
+        const resultResetBtn = $('resultResetBtn');
+        const resultReviewBtn = $('resultReviewBtn');
+
+        // ============================================================
+        //  4.  UTILITY
+        // ============================================================
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getLetter(i) { return String.fromCharCode(65 + i); }
+
+        // ============================================================
+        //  5.  DARK MODE
+        // ============================================================
+        function applyTheme() {
+            document.documentElement.classList.toggle('dark', darkMode);
+            themeToggle.textContent = darkMode ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', darkMode);
+        }
+        themeToggle.addEventListener('click', () => { darkMode = !darkMode;
+            applyTheme(); });
+        applyTheme();
+
+        // ============================================================
+        //  6.  SETUP MODE UI
+        // ============================================================
+        function renderSetupOptions() {
+            const html = [];
+            if (mode === 'all') {
+                html.push(`<p style="color:var(--text-secondary);">✅ Akan menampilkan seluruh <strong>${TOTAL}</strong> soal.</p>`);
+            }
+            if (mode === 'count') {
+                html.push(`
+                    <label>Jumlah soal:
+                        <select id="countSelect">
+                            ${[5,10,20,30,50,100].map(n => `<option value="${n}" ${n===selectedCount?'selected':''}>${n}</option>`).join('')}
+                        </select>
+                    </label>
+                `);
+            }
+            if (mode === 'range') {
+                html.push(`
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                        <label>Dari:
+                            <input type="number" id="rangeStart" value="${rangeStart}" min="1" max="${TOTAL}" style="width:70px;">
+                        </label>
+                        <label>Sampai:
+                            <input type="number" id="rangeEnd" value="${rangeEnd}" min="1" max="${TOTAL}" style="width:70px;">
+                        </label>
+                        <span style="font-size:0.85rem;color:var(--text-secondary);">(1-${TOTAL})</span>
+                    </div>
+                `);
+            }
+            if (mode === 'pick') {
+                html.push(`
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;max-height:200px;overflow-y:auto;padding:8px 0;border:1px solid var(--border);border-radius:8px;padding:8px;">
+                        ${Array.from({length:TOTAL}, (_,i) => {
+                            const num = i+1;
+                            const checked = pickedSet.has(num) ? 'checked' : '';
+                            return `<label style="display:flex;align-items:center;gap:4px;font-size:0.8rem;cursor:pointer;padding:2px 6px;border-radius:4px;background:var(--gray-light);">
+                                <input type="checkbox" value="${num}" ${checked} class="pick-checkbox">
+                                ${num}
+                            </label>`;
+                        }).join('')}
+                    </div>
+                    <div style="margin-top:6px;">
+                        <button class="btn btn-sm btn-outline" id="selectAllPick">Pilih Semua</button>
+                        <button class="btn btn-sm btn-outline" id="deselectAllPick">Hapus Semua</button>
+                    </div>
+                `);
+            }
+            if (mode === 'random') {
+                html.push(`
+                    <label>Jumlah soal acak:
+                        <input type="number" id="randomCount" value="${selectedCount}" min="1" max="${TOTAL}" style="width:80px;">
+                    </label>
+                    <span style="font-size:0.85rem;color:var(--text-secondary);">(maks ${TOTAL})</span>
+                `);
+            }
+            modeOptions.innerHTML = html.join('');
+
+            if (mode === 'count') {
+                const sel = document.getElementById('countSelect');
+                if (sel) sel.addEventListener('change', e => { selectedCount = parseInt(e.target.value) || 10; });
+            }
+            if (mode === 'range') {
+                const s = document.getElementById('rangeStart');
+                const e = document.getElementById('rangeEnd');
+                if (s) s.addEventListener('change', () => { rangeStart = Math.min(parseInt(s.value) || 1, TOTAL); });
+                if (e) e.addEventListener('change', () => { rangeEnd = Math.min(parseInt(e.value) || TOTAL, TOTAL); });
+            }
+            if (mode === 'pick') {
+                document.querySelectorAll('.pick-checkbox').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        const num = parseInt(cb.value);
+                        if (cb.checked) pickedSet.add(num);
+                        else pickedSet.delete(num);
+                    });
+                });
+                const selAll = document.getElementById('selectAllPick');
+                const deselAll = document.getElementById('deselectAllPick');
+                if (selAll) selAll.addEventListener('click', () => {
+                    document.querySelectorAll('.pick-checkbox').forEach(cb => { cb.checked = true;
+                        pickedSet.add(parseInt(cb.value)); });
+                });
+                if (deselAll) deselAll.addEventListener('click', () => {
+                    document.querySelectorAll('.pick-checkbox').forEach(cb => { cb.checked = false;
+                        pickedSet.delete(parseInt(cb.value)); });
+                });
+            }
+            if (mode === 'random') {
+                const rc = document.getElementById('randomCount');
+                if (rc) rc.addEventListener('change', () => { selectedCount = Math.min(parseInt(rc.value) || 5, TOTAL); });
+            }
+        }
+
+        document.querySelectorAll('#modeTabs .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#modeTabs .btn').forEach(b => b.classList.remove('active-mode'));
+                btn.classList.add('active-mode');
+                mode = btn.dataset.mode;
+                if (mode !== 'pick') pickedSet.clear();
+                renderSetupOptions();
+            });
+        });
+
+        // ============================================================
+        //  7.  MEMBUAT SOAL (dengan pengacakan opsi & distribusi merata)
+        // ============================================================
+        function buildQuestions(source) {
+            const result = [];
+            const targetPositions = [];
+            for (let i = 0; i < source.length; i++) {
+                targetPositions.push(i % 4);
+            }
+            shuffle(targetPositions);
+
+            for (let i = 0; i < source.length; i++) {
+                const q = source[i];
+                const opts = q.options.slice();
+                const correctText = opts[q.correct];
+                const shuffled = shuffle(opts);
+                const newCorrect = shuffled.indexOf(correctText);
+                const wrongOpts = opts.filter(o => o !== correctText);
+                shuffle(wrongOpts);
+                const targetPos = targetPositions[i % targetPositions.length];
+                const newOpts = [];
+                for (let p = 0; p < 4; p++) {
+                    if (p === targetPos) newOpts[p] = correctText;
+                    else newOpts[p] = wrongOpts.pop();
+                }
+                result.push({
+                    id: q.id,
+                    question: q.question,
+                    options: newOpts,
+                    correct: targetPos,
+                    explanation: q.explanation || 'Penjelasan tidak tersedia.'
+                });
+            }
+            return result;
+        }
+
+        // ============================================================
+        //  8.  MEMULAI LATIHAN
+        // ============================================================
+        function startPractice() {
+            let pool = [];
+            if (mode === 'all') {
+                pool = MASTER_QUESTIONS.slice();
+            } else if (mode === 'count') {
+                const count = Math.min(selectedCount, TOTAL);
+                pool = shuffle(MASTER_QUESTIONS.slice()).slice(0, count);
+            } else if (mode === 'range') {
+                const start = Math.max(1, Math.min(rangeStart, TOTAL));
+                const end = Math.min(Math.max(rangeEnd, start), TOTAL);
+                pool = MASTER_QUESTIONS.slice(start - 1, end);
+            } else if (mode === 'pick') {
+                const ids = Array.from(pickedSet).filter(n => n >= 1 && n <= TOTAL);
+                if (ids.length === 0) {
+                    alert('Silakan pilih setidaknya 1 soal.');
+                    return;
+                }
+                pool = ids.map(id => MASTER_QUESTIONS[id - 1]).filter(Boolean);
+            } else if (mode === 'random') {
+                const count = Math.min(selectedCount, TOTAL);
+                pool = shuffle(MASTER_QUESTIONS.slice()).slice(0, count);
+            } else {
+                pool = MASTER_QUESTIONS.slice();
+            }
+
+            if (pool.length === 0) {
+                alert('Tidak ada soal yang dipilih. Silakan periksa pengaturan.');
+                return;
+            }
+
+            currentQuestions = buildQuestions(pool);
+            shuffle(currentQuestions);
+            answers = {};
+            results = {};
+            currentIndex = 0;
+
+            setupPanel.classList.add('hidden');
+            questionPanel.classList.remove('hidden');
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+
+            renderQuestion();
+            renderNav();
+            updateStats();
+        }
+
+        // ============================================================
+        //  9.  RENDER SOAL
+        // ============================================================
+        function renderQuestion() {
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            qNumDisplay.textContent = `Soal ${currentIndex + 1}`;
+            qIndexDisplay.textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+            questionText.textContent = q.question;
+
+            optionsContainer.innerHTML = '';
+            const selected = answers[currentIndex];
+            const isAnswered = selected !== undefined;
+
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                if (isAnswered) div.classList.add('disabled');
+                if (isAnswered && idx === q.correct) div.classList.add('correct');
+                if (isAnswered && selected === idx && !results[currentIndex]) div.classList.add('wrong');
+                if (isAnswered && selected === idx) div.classList.add('selected');
+
+                const letter = document.createElement('span');
+                letter.className = 'letter';
+                letter.textContent = getLetter(idx);
+
+                const text = document.createElement('span');
+                text.className = 'text';
+                text.textContent = opt;
+
+                div.appendChild(letter);
+                div.appendChild(text);
+
+                if (!isAnswered) {
+                    div.addEventListener('click', () => handleAnswer(idx));
+                }
+                optionsContainer.appendChild(div);
+            });
+
+            feedback.classList.remove('show', 'correct', 'wrong');
+            if (isAnswered) {
+                const isCorrectVal = results[currentIndex];
+                feedback.classList.add('show', isCorrectVal ? 'correct' : 'wrong');
+                const correctLetter = getLetter(q.correct);
+                const correctText = q.options[q.correct];
+                feedbackAnswer.textContent = isCorrectVal ?
+                    `✅ Benar! Jawaban: ${correctLetter}. ${correctText}` :
+                    `❌ Salah. Jawaban yang benar: ${correctLetter}. ${correctText}`;
+                feedbackExplanation.textContent = q.explanation || '';
+                nextQuestionBtn.disabled = false;
+            } else {
+                nextQuestionBtn.disabled = true;
+            }
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentQuestions.length - 1;
+
+            questionPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            renderNav();
+            updateStats();
+        }
+
+        // ============================================================
+        //  10. HANDLE ANSWER
+        // ============================================================
+        function handleAnswer(idx) {
+            if (answers[currentIndex] !== undefined) return;
+
+            const q = currentQuestions[currentIndex];
+            const isCorrect = idx === q.correct;
+            answers[currentIndex] = idx;
+            results[currentIndex] = isCorrect;
+
+            saveProgress();
+            renderQuestion();
+
+            const optDivs = optionsContainer.querySelectorAll('.option');
+            optDivs.forEach((div, i) => {
+                if (i === q.correct) div.classList.add('correct');
+                if (i === idx && !isCorrect) div.classList.add('wrong');
+                if (i === idx) div.classList.add('selected');
+            });
+
+            if (examMode) {
+                feedback.classList.remove('show');
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered) {
+                    showResult();
+                }
+                renderNav();
+                updateStats();
+                nextQuestionBtn.disabled = false;
+            } else {
+                nextQuestionBtn.disabled = false;
+            }
+
+            updateStats();
+        }
+
+        // ============================================================
+        //  11. NAVIGASI
+        // ============================================================
+        function goToQuestion(index) {
+            if (index < 0 || index >= currentQuestions.length) return;
+            currentIndex = index;
+            renderQuestion();
+        }
+
+        prevBtn.addEventListener('click', () => goToQuestion(currentIndex - 1));
+        nextBtn.addEventListener('click', () => goToQuestion(currentIndex + 1));
+        nextQuestionBtn.addEventListener('click', () => {
+            if (currentIndex < currentQuestions.length - 1) {
+                goToQuestion(currentIndex + 1);
+            } else {
+                if (examMode) {
+                    showResult();
+                } else {
+                    const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                    if (allAnswered) {
+                        showResult();
+                    } else {
+                        alert('Masih ada soal yang belum dijawab!');
+                    }
+                }
+            }
+        });
+
+        // ============================================================
+        //  12. NAVIGASI SOAL (grid)
+        // ============================================================
+        function renderNav() {
+            questionNav.innerHTML = '';
+            currentQuestions.forEach((q, i) => {
+                const span = document.createElement('span');
+                span.className = 'qn';
+                span.textContent = i + 1;
+                if (i === currentIndex) span.classList.add('current');
+                else if (answers[i] !== undefined) {
+                    span.classList.add(results[i] ? 'answered-correct' : 'answered-wrong');
+                }
+                span.addEventListener('click', () => goToQuestion(i));
+                questionNav.appendChild(span);
+            });
+        }
+
+        // ============================================================
+        //  13. STATS
+        // ============================================================
+        function updateStats() {
+            const total = currentQuestions.length;
+            const answered = Object.keys(answers).length;
+            const correct = Object.values(results).filter(v => v === true).length;
+            const wrong = Object.values(results).filter(v => v === false).length;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            progressText.textContent = `${answered}/${total}`;
+            correctCount.textContent = correct;
+            wrongCount.textContent = wrong;
+            scorePercent.textContent = pct + '%';
+            progressFill.style.width = total > 0 ? `${(answered/total)*100}%` : '0%';
+        }
+
+        // ============================================================
+        //  14. HASIL
+        // ============================================================
+        function showResult() {
+            const total = currentQuestions.length;
+            const correct = Object.values(results).filter(v => v === true).length;
+            const wrong = total - correct;
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            finalScore.textContent = pct + '%';
+            finalCorrect.textContent = correct;
+            finalWrong.textContent = wrong;
+
+            questionPanel.classList.add('hidden');
+            resultPanel.classList.remove('hidden');
+            reviewPanel.classList.add('hidden');
+            saveProgress();
+        }
+
+        // ============================================================
+        //  15. REVIEW
+        // ============================================================
+        function renderReview(filter = 'all') {
+            reviewList.innerHTML = '';
+            let items = currentQuestions.map((q, i) => ({ q, i, answered: answers[i] !== undefined, correct: results[i] }));
+
+            if (filter === 'correct') items = items.filter(it => it.answered && it.correct);
+            else if (filter === 'wrong') items = items.filter(it => it.answered && !it.correct);
+            else if (filter === 'unanswered') items = items.filter(it => !it.answered);
+
+            if (items.length === 0) {
+                reviewList.innerHTML = '<p style="color:var(--text-secondary);padding:12px;">Tidak ada soal dalam kategori ini.</p>';
+                return;
+            }
+
+            items.forEach(({ q, i, answered, correct }) => {
+                const div = document.createElement('div');
+                div.className = 'review-item';
+                const num = document.createElement('span');
+                num.className = 'r-num';
+                num.textContent = i + 1;
+                const qText = document.createElement('span');
+                qText.className = 'r-q';
+                qText.textContent = q.question;
+                const ans = document.createElement('span');
+                ans.className = `r-answer ${answered ? (correct ? 'correct' : 'wrong') : ''}`;
+                if (answered) {
+                    const letter = getLetter(q.correct);
+                    ans.textContent = `✓ ${letter}. ${q.options[q.correct]}`;
+                } else {
+                    ans.textContent = '⏳ Belum dijawab';
+                }
+                div.appendChild(num);
+                div.appendChild(qText);
+                div.appendChild(ans);
+                reviewList.appendChild(div);
+            });
+        }
+
+        reviewToggleBtn.addEventListener('click', () => {
+            if (reviewPanel.classList.contains('hidden')) {
+                reviewPanel.classList.remove('hidden');
+                renderReview('all');
+            } else {
+                reviewPanel.classList.add('hidden');
+            }
+        });
+
+        closeReviewBtn.addEventListener('click', () => {
+            reviewPanel.classList.add('hidden');
+        });
+
+        document.querySelectorAll('.review-filter .btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.review-filter .btn').forEach(b => b.classList.remove('active-review-filter'));
+                btn.classList.add('active-review-filter');
+                renderReview(btn.dataset.filter);
+            });
+        });
+
+        // ============================================================
+        //  16. RESET & RETRY
+        // ============================================================
+        function resetAll() {
+            answers = {};
+            results = {};
+            currentQuestions = [];
+            currentIndex = 0;
+            setupPanel.classList.remove('hidden');
+            questionPanel.classList.add('hidden');
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.add('hidden');
+            localStorage.removeItem('quizProgress');
+            updateStats();
+        }
+
+        resetBtn.addEventListener('click', resetAll);
+        resultResetBtn.addEventListener('click', resetAll);
+
+        retryWrongBtn.addEventListener('click', () => {
+            const wrongIndices = Object.keys(results).filter(k => results[k] === false).map(Number);
+            if (wrongIndices.length === 0) {
+                alert('Tidak ada soal yang salah! 🎉');
+                return;
+            }
+            const wrongQuestions = wrongIndices.map(i => currentQuestions[i]);
+            currentQuestions = buildQuestions(wrongQuestions);
+            shuffle(currentQuestions);
+            answers = {};
+            results = {};
+            currentIndex = 0;
+            resultPanel.classList.add('hidden');
+            questionPanel.classList.remove('hidden');
+            renderQuestion();
+            renderNav();
+            updateStats();
+        });
+
+        resultReviewBtn.addEventListener('click', () => {
+            resultPanel.classList.add('hidden');
+            reviewPanel.classList.remove('hidden');
+            renderReview('all');
+        });
+
+        // ============================================================
+        //  17. LOCAL STORAGE
+        // ============================================================
+        function saveProgress() {
+            try {
+                const data = {
+                    questions: currentQuestions.map(q => q.id),
+                    answers: answers,
+                    results: results,
+                    index: currentIndex,
+                    mode: mode,
+                    timestamp: Date.now()
+                };
+                localStorage.setItem('quizProgress', JSON.stringify(data));
+            } catch (e) { /* ignore */ }
+        }
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem('quizProgress');
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (!data.questions || !data.answers) return false;
+                const ids = data.questions;
+                const valid = ids.every(id => MASTER_QUESTIONS.some(q => q.id === id));
+                if (!valid) return false;
+                const pool = ids.map(id => MASTER_QUESTIONS.find(q => q.id === id)).filter(Boolean);
+                if (pool.length === 0) return false;
+                currentQuestions = buildQuestions(pool);
+                const orderMap = {};
+                data.questions.forEach((id, idx) => { orderMap[id] = idx; });
+                currentQuestions.sort((a, b) => (orderMap[a.id] || 0) - (orderMap[b.id] || 0));
+                answers = data.answers || {};
+                results = data.results || {};
+                currentIndex = Math.min(data.index || 0, currentQuestions.length - 1);
+                Object.keys(answers).forEach(k => {
+                    const idx = parseInt(k);
+                    if (idx >= currentQuestions.length) delete answers[k];
+                });
+                Object.keys(results).forEach(k => {
+                    const idx = parseInt(k);
+                    if (idx >= currentQuestions.length) delete results[k];
+                });
+                return true;
+            } catch (e) { return false; }
+        }
+
+        // ============================================================
+        //  18. INIT
+        // ============================================================
+        function init() {
+            totalSoalDisplay.textContent = TOTAL;
+            renderSetupOptions();
+
+            const hasProgress = loadProgress();
+            if (hasProgress && currentQuestions.length > 0) {
+                setupPanel.classList.add('hidden');
+                questionPanel.classList.remove('hidden');
+                renderQuestion();
+                renderNav();
+                updateStats();
+                const allAnswered = currentQuestions.every((_, i) => answers[i] !== undefined);
+                if (allAnswered && Object.keys(answers).length > 0) {
+                    showResult();
+                }
+            } else {
+                resetAll();
+            }
+
+            startBtn.addEventListener('click', () => {
+                if (Object.keys(answers).length > 0) {
+                    if (!confirm('Latihan sedang berjalan. Mulai ulang?')) return;
+                }
+                startPractice();
+            });
+
+            const examCheck = document.createElement('div');
+            examCheck.style.marginTop = '12px';
+            examCheck.innerHTML = `
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+                    <input type="checkbox" id="examModeCheck" ${examMode?'checked':''}>
+                    🎯 Mode Ujian (hasil & pembahasan di akhir)
+                </label>
+            `;
+            setupPanel.querySelector('.setup-actions').before(examCheck);
+            document.getElementById('examModeCheck').addEventListener('change', function() {
+                examMode = this.checked;
+            });
+
+            document.querySelector('#modeTabs .btn[data-mode="all"]')?.click();
+        }
+
+        init();
+        console.log(`✅ ${TOTAL} soal berhasil dimuat.`);
+    </script>
+</body>
+</html>
